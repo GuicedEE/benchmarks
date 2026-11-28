@@ -69,7 +69,7 @@ def conditional_protobuf(value):
 def prepare(repository=None, version=None):
     from build import framework_version
     version = version or framework_version()
-    dependencies=([repository/f'com/guicedee/modules/services/{sdk}/{version}/{sdk}-{version}.jar'
+    dependencies=([repository/f'guiced/net/services/{sdk}/{version}/{sdk}-{version}.jar'
                    for sdk in ['firebase-admin','commercetools']] if repository else
                   [Path(p) for p in (ROOT/'guicedee/target/classpath.txt').read_text().strip().split(os.pathsep)])
     base=ROOT/'quarkus-native/src/main/resources/META-INF/native-image/dev.guicedee.benchmarks'
@@ -81,7 +81,7 @@ def prepare(repository=None, version=None):
         with zipfile.ZipFile(jar) as z:
             # Read the recipe for this exact binary. Workspace shade rules can
             # change independently of the immutable SDK used in the comparison.
-            pom_bytes=z.read(f'META-INF/maven/com.guicedee.modules.services/{sdk}/pom.xml')
+            pom_bytes=z.read(f'META-INF/maven/guiced.net.services/{sdk}/pom.xml')
             relocations=rules(io.BytesIO(pom_bytes))
             if not relocations: raise ValueError('Missing embedded SDK relocation rules: '+str(jar))
             # Quarkus disables GraalVM's automatic ServiceLoader feature. Keep the

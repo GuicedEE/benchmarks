@@ -9,8 +9,8 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -24,27 +24,27 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>inject</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>rest</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>metrics</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>openapi</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>swagger-ui</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>fault-tolerance</artifactId>
         </dependency>
     </dependencies>

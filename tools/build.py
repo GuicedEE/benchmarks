@@ -28,7 +28,7 @@ def run(command):
 
 def verify_framework(repository, version, native=False):
     """Reject an incompatible published/local artifact before a long build starts."""
-    client = repository / f'com/guicedee/client/{version}/client-{version}.jar'
+    client = repository / f'guiced/net/client/{version}/client-{version}.jar'
     if not client.is_file():
         raise ValueError(f'Missing {client}. Resolve the GuicedEE version under test into the selected '
                          'Maven repository first. See RUNNING.md#guicedee-artifacts.')
@@ -36,8 +36,8 @@ def verify_framework(repository, version, native=False):
         if 'com/guicedee/client/services/IGuiceDiscovery.class' not in jar.namelist():
             raise ValueError(f'GuicedEE {version} in {repository} lacks IGuiceDiscovery. '
                              'Select compatible framework artifacts with --guicedee-version.')
-    if native and not (repository / f'com/guicedee/native-image/{version}/native-image-{version}.jar').is_file():
-        raise ValueError(f'Native mode requires com.guicedee:native-image:{version} in {repository}. '
+    if native and not (repository / f'guiced/net/native-image/{version}/native-image-{version}.jar').is_file():
+        raise ValueError(f'Native mode requires guiced.net:native-image:{version} in {repository}. '
                          'See RUNNING.md#guicedee-artifacts.')
 
 
@@ -84,9 +84,9 @@ def main():
     if guicedee or wrapped:
         # Let Maven resolve released inputs normally. Never source them from a sibling checkout.
         for artifact in ['client'] + (['native-image'] if native and guicedee else []):
-            if not (repository / f'com/guicedee/{artifact}/{args.guicedee_version}/{artifact}-{args.guicedee_version}.jar').is_file():
+            if not (repository / f'guiced/net/{artifact}/{args.guicedee_version}/{artifact}-{args.guicedee_version}.jar').is_file():
                 run(mvn + ['-f', ROOT/'tools/resolver-pom.xml', 'dependency:get',
-                           f'-Dartifact=com.guicedee:{artifact}:{args.guicedee_version}', '-Dtransitive=false'])
+                           f'-Dartifact=guiced.net:{artifact}:{args.guicedee_version}', '-Dtransitive=false'])
         verify_framework(repository, args.guicedee_version, native and guicedee)
         modules = ['guicedee', 'guicedee-scan']
         profiles = []

@@ -15,11 +15,11 @@
             <classifier>enhanced</classifier>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>rest</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>persistence</artifactId>
         </dependency>
         <dependency>

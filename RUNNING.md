@@ -157,7 +157,7 @@ python tools/build.py --framework guicedee --runtime native --cdi-config --docke
 python tools/compare.py --framework guicedee --runtime native --cdi-config --docker --firebase
 ```
 
-The optional `com.guicedee:native-image` artifact must first be resolved into the selected
+The optional `guiced.net:native-image` artifact must first be resolved into the selected
 Maven repository. The build rejects SDK metadata from a different artifact hash.
 
 ## Workload and configuration

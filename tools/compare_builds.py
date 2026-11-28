@@ -65,7 +65,7 @@ def digest(path):
 
 def verify_native_inputs(repository, version, variant='guicedee-native'):
     traced = json.loads((ROOT/variant/'native-trace-inputs.json').read_text())
-    sdk = [repository/f'com/guicedee/modules/services/{name}/{version}/{name}-{version}.jar'
+    sdk = [repository/f'guiced/net/services/{name}/{version}/{name}-{version}.jar'
            for name in ['firebase-admin', 'commercetools']]
     if {p.name:digest(p) for p in sdk} != {e['name']:e['sha256'] for e in traced['sdkJars']}:
         raise ValueError('Native SDK inputs differ from the capability trace; rebuild and retrace before measuring')

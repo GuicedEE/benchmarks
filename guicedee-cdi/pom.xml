@@ -13,30 +13,30 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>inject</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>rest</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>metrics</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>openapi</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>swagger-ui</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>fault-tolerance</artifactId>
         </dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>cdi</artifactId><version>${guicedee.version}</version></dependency>
-        <dependency><groupId>com.guicedee.microprofile</groupId><artifactId>config</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>${guicedee.version}</version></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>config</artifactId></dependency>
     </dependencies>
 </project>

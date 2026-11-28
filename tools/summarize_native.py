@@ -31,7 +31,7 @@ def sdk_evidence(variants, provenances):
                 matches = [entry for entry in jars if entry['path'].startswith(prefix)]
                 if len(matches) != 1: raise ValueError('Missing/ambiguous upstream SDK: ' + label)
                 sdk[label] = matches[0]['sha256']
-            if any(entry['path'].startswith('com/guicedee/') for entry in provenance['resolvedDependencies']):
+            if any(entry['path'].startswith(('guiced/net/', 'com/guicedee/')) for entry in provenance['resolvedDependencies']):
                 raise ValueError('GuicedEE dependency in standard Quarkus image')
         else:
             source = next(s for s in sources if s['path'] == 'quarkus-native/native-metadata-inputs.json')

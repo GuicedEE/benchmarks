@@ -8,12 +8,12 @@
     <artifactId>comparison-common</artifactId>
     <dependencies>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>commercetools</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>firebase-admin</artifactId>
         </dependency>
     </dependencies>

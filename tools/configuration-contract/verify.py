@@ -13,7 +13,7 @@ TARGET.mkdir(parents=True, exist_ok=True)
 java_home = Path(os.environ.get('JAVA_HOME', 'C:/Software/jdk/25'))
 suffix = '.exe' if os.name == 'nt' else ''
 java, javac = (java_home / 'bin' / (tool + suffix) for tool in ('java', 'javac'))
-excluded = {'client-2.6.0.jar', 'vertx-2.6.0.jar', 'inject-2.6.0.jar', 'metrics-2.6.0.jar', 'guiced-telemetry-2.6.0.jar'}
+excluded = {'client-2.6.0.jar', 'vertx-2.6.0.jar', 'inject-2.6.0.jar', 'metrics-2.6.0.jar', 'telemetry-2.6.0.jar'}
 cp = [ROOT / f'GuicedEE/{module}/target/classes' for module in ['client', 'vertx', 'metrics', 'telemetry']]
 cp += [p for p in (ROOT / 'benchmarks/guicedee/target/lib').glob('*.jar') if p.name not in excluded]
 cp += list((Path.home() / '.m2/repository/io/vertx').glob('*/5.2.3/*-5.2.3.jar'))
