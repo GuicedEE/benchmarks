@@ -105,7 +105,7 @@ The optional `--quarkus-dependencies wrapped` selects the Quarkus control projec
 Guiced SDK wrappers. Use it for both building and running that experiment. The normal
 comparison defaults to `standard` and uses the independent Quarkus BOM/dependency graph.
 
-`--framework all` is the default. `--framework both` retains the GuicedEE/Quarkus pair;
+`--framework all` is the default. `--framework both` retains the Guiced/Quarkus pair;
 `--framework micronaut` selects the independent Micronaut project. Its [build and native
 metadata instructions](micronaut/README.md) describe the upstream dependencies and SDK trace.
 

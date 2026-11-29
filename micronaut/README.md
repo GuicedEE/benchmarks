@@ -14,7 +14,7 @@ python tools/compare.py --framework all --docker --firebase --runtime both --nat
 ```
 
 Run from the repository root. `--framework all` selects all three frameworks; `both`
-retains its original GuicedEE/Quarkus meaning. Micronaut has full-JDK and native rows.
+retains its original Guiced/Quarkus meaning. Micronaut has full-JDK and native rows.
 There is no application-jlink Micronaut row: its normal classpath application is not
 presented as a modular linked application.
 

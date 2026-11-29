@@ -46,7 +46,7 @@ Micronaut native records the lower median full-business startup; Guiced native r
 `clean compile` measures the complete source-to-classes lifecycle, including Maven setup and
 dependency resolution from disk. `clean package` measures a separate complete build from
 clean outputs. The columns overlap; do not add them. JVM packaging includes dependency
-copying for GuicedEE/Micronaut and fast-JAR augmentation for Quarkus. Micronaut's annotation
+copying for Guiced/Micronaut and fast-JAR augmentation for Quarkus. Micronaut's annotation
 processing generates injection, serialization and OpenAPI metadata. Linked packaging creates and
 archives the application runtime. Native packaging includes Java compilation, framework
 preparation and the native compiler. These are build lifecycle timings, not isolated javac
