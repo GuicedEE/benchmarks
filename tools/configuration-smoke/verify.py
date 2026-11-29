@@ -3,8 +3,8 @@ import os, subprocess, tempfile, time, urllib.request, urllib.error, json, socke
 root=Path(__file__).resolve().parents[3]
 output=root/'benchmarks/target/annotation-smoke'
 output.mkdir(exist_ok=True)
-replacement={f'{name}-2.6.0.jar':root/f'GuicedEE/{name}/target/{name}-2.6.0.jar' for name in ['client','inject','vertx','web','metrics']}
-replacement['telemetry-2.6.0.jar']=root/'GuicedEE/telemetry/target/telemetry-2.6.0.jar'
+replacement={f'{name}-2.7.0-SNAPSHOT.jar':root/f'GuicedEE/{name}/target/{name}-2.7.0-SNAPSHOT.jar' for name in ['client','inject','vertx','web','metrics']}
+replacement['telemetry-2.7.0-SNAPSHOT.jar']=root/'GuicedEE/telemetry/target/telemetry-2.7.0-SNAPSHOT.jar'
 replacement['comparison-common-1.0-SNAPSHOT.jar']=root/'benchmarks/common/target/comparison-common-1.0-SNAPSHOT.jar'
 java=Path(os.environ.get('JAVA_HOME', 'C:/Software/jdk/25'))/'bin'/('java.exe' if os.name=='nt' else 'java')
 results=[]
