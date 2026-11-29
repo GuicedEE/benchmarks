@@ -1,4 +1,4 @@
-# GuicedEE native benchmark
+# Guiced native benchmark
 
 This module compiles the SPI application into a Linux executable using the optional
 `guiced.net:native-image` SPI. It keeps the application's module descriptor and real
@@ -20,7 +20,7 @@ The native adapter shares wrapped-SDK compatibility sources/metadata with `quark
 traced resources to their JPMS modules. Application descriptors are never removed. Netty
 initializes at runtime. Traced SDK hashes are checked before accepting native metadata.
 
-To refresh metadata, build the GuicedEE JVM image, extract `libnative-image-agent.so` from the
+To refresh metadata, build the Guiced JVM image, extract `libnative-image-agent.so` from the
 pinned Mandrel builder, then run:
 
 ```shell
@@ -42,10 +42,10 @@ The DNS-based Firestore workload excludes the optional xDS, RLS, legacy grpclb a
 providers listed in `native-excluded-providers.txt`. Normal DNS, pick-first/round-robin,
 transport and TLS providers remain. Pass `--include-cloud-control-plane` to `tools/build.py`
 to restore the complete provider set (`NATIVE_CLOUD_CONTROL_PLANE=true` for the shell build).
-This is an application choice, not a GuicedEE framework exclusion. Applications that use
+This is an application choice, not a Guiced framework exclusion. Applications that use
 those control-plane protocols must enable them and validate their own workload.
 
-GuicedEE uses Native Image's ServiceLoader feature and does not inherit the wrapped Quarkus
+Guiced uses Native Image's ServiceLoader feature and does not inherit the wrapped Quarkus
 control's blanket provider-constructor metadata. When excluding providers, the modular
 metadata helper preserves constructors of the remaining providers using analysis-time
 reachability conditions. A runtime `typeReached` guard is insufficient when ServiceLoader
@@ -68,7 +68,7 @@ on the executable:
 These defaults apply only to this native application; the JVM modes keep their existing
 configuration. The normal Quarkus application and its dependency graph are unchanged.
 
-The native metadata helper derives a GuicedEE-only configuration from the committed traces.
+The native metadata helper derives a Guiced-only configuration from the committed traces.
 Class-query-only commercetools model entries become conditional on that model being reachable;
 member queries and annotations remain available for retained models. Entries that record actual
 member invocation stay unchanged. Generated protobuf field accessors retain invocation metadata,

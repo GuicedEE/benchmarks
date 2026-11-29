@@ -7,7 +7,7 @@
   "warmup": 20,
   "variants": {
     "guicedee": {
-      "label": "GuicedEE reactive stateless",
+      "label": "Guiced reactive stateless",
       "image": "sha256:d14c0f3597267352c15258adc1a928821e6bb820ed73efe6033b8dab6969a5a9",
       "checks": 42,
       "ormVersion": "7.4.15.Final",

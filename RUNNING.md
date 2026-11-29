@@ -20,7 +20,7 @@ python tools/build.py --docker --runtime both --native
 python tools/compare.py --docker --firebase --runtime both --native --runs 5 --requests 100 --warmup 20
 ```
 
-The build defaults to GuicedEE **2.6.0**, normal upstream Quarkus dependencies, and **Micronaut Platform 5.2.6**. It installs
+The build defaults to Guiced **2.6.0**, normal upstream Quarkus dependencies, and **Micronaut Platform 5.2.6**. It installs
 the benchmark applications, prepares the Firestore emulator and builds all selected images.
 The first build downloads dependencies and native compilation can take several minutes.
 PowerShell users can use `./build.ps1` with the same Python CLI arguments, or the thin
@@ -47,7 +47,7 @@ profiles to include optional variants. For other standalone projects, use
 `-f persistence/quarkus/pom.xml`. Use `-Dfmt.skip=true` to skip formatting.
 Align the IDE's Open Java Format version with the pinned build version.
 
-## GuicedEE artifacts
+## Guiced artifacts
 
 For the independent **15-entity PostgreSQL persistence comparison**, run
 `python tools/build_persistence.py`, then
@@ -58,7 +58,7 @@ PostgreSQL image and does not require the Firebase/Node.js fixture.
 
 To measure the fast descriptor parser against the secured Hibernate fallback in the same
 image, run `python tools/compare_persistence_parser.py --runs 3 --requests 150 --warmup 20`.
-It runs the normal three-framework matrix and three additional GuicedEE starts, alternating
+It runs the normal three-framework matrix and three additional Guiced starts, alternating
 the control before/after the default parser. Only controls set
 `GUICEDEE_PERSISTENCE_XML_PARSER=hibernate`; descriptor security checks remain enabled.
 Controls are kept in the current raw dataset and reported separately from framework rankings.
@@ -88,12 +88,12 @@ The version override is a testing input; actual artifact and image hashes are re
 | All nine modes | `python tools/build.py --docker --runtime both --native` | `python tools/compare.py --docker --firebase --runtime both --native` |
 | All fourteen modes, including CDI/config | `python tools/build.py --docker --runtime both --native --cdi-config` | `python tools/compare.py --docker --firebase --runtime both --native --cdi-config` |
 | Local JVMs | `python tools/build.py` | `python tools/compare.py --firebase` |
-| Local GuicedEE application jlink | `python tools/build.py --framework guicedee --runtime both` | `python tools/compare.py --firebase --framework guicedee --runtime both` |
+| Local Guiced application jlink | `python tools/build.py --framework guicedee --runtime both` | `python tools/compare.py --firebase --framework guicedee --runtime both` |
 | Quarkus independently | `python tools/build.py --framework quarkus --docker --native` | `python tools/compare.py --docker --firebase --framework quarkus --runtime native --diagnostics --runs 1 --requests 3 --warmup 1` |
 
-Add `--discovery spi` or `--discovery scan` to select a GuicedEE discovery mode. Scanner
+Add `--discovery spi` or `--discovery scan` to select a Guiced discovery mode. Scanner
 native and Quarkus/Micronaut application jlink are not implemented. The CLI's `jre` name means the
-full-JDK JVM baseline. Every GuicedEE artifact retains its JPMS descriptor. Linked images
+full-JDK JVM baseline. Every Guiced artifact retains its JPMS descriptor. Linked images
 contain the application and dependencies and use the generated module launcher.
 
 For equal startup tuning, repeat a matrix with `--tiered`: every JVM gets C1 and the
@@ -102,7 +102,7 @@ counterbalanced batch. `--tag <name>` builds separate images; `--image-tag <name
 them for measurement. The runner resolves every tag to an immutable image ID before starting.
 
 The optional `--quarkus-dependencies wrapped` selects the Quarkus control projects using
-GuicedEE SDK wrappers. Use it for both building and running that experiment. The normal
+Guiced SDK wrappers. Use it for both building and running that experiment. The normal
 comparison defaults to `standard` and uses the independent Quarkus BOM/dependency graph.
 
 `--framework all` is the default. `--framework both` retains the GuicedEE/Quarkus pair;
@@ -120,14 +120,14 @@ python tools/build.py --framework both --docker --cdi-config
 python tools/compare.py --framework both --docker --firebase --cdi-config --runs 5 --requests 100 --warmup 20
 ```
 
-This compares the GuicedEE SPI and scanner baselines, upstream Quarkus, and the GuicedEE
+This compares the Guiced SPI and scanner baselines, upstream Quarkus, and the Guiced
 Jakarta CDI/config bridge on the same workload. Use `--framework all` to include Micronaut.
 The additional case uses `@ApplicationScoped`, Jakarta `@Inject` and `@PostConstruct`,
 plus MicroProfile `@ConfigProperty` fields loaded from packaged `application.properties`.
 `BENCH_UPSTREAM` and `BENCH_PHASE_DIAGNOSTICS` override the corresponding dotted keys.
 HTTP, Vert.x and observability settings use matching application annotations and `.env` defaults as the scanner
 baseline; this case measures application configuration integration, not a migration of
-all GuicedEE bootstrap settings to MicroProfile Config.
+all Guiced bootstrap settings to MicroProfile Config.
 
 The runner verifies the file-only marker, the effective upstream override and completed
 Jakarta initialization through `/configuration`, in addition to the existing SDK, retry,
@@ -137,9 +137,9 @@ and properties file. The Maven reactor enables this module with `-Pcdi-config`.
 The CDI/config matrix includes scanner and SPI JVM cases (`guicedee-cdi`,
 `guicedee-cdi-spi`), full application-jlink equivalents, and SPI native
 (`guicedee-cdi-native`). `--discovery scan` and `--discovery spi` select their respective
-cases. Native runtime scanning is unavailable: GuicedEE's native substitution requires
+cases. Native runtime scanning is unavailable: Guiced's native substitution requires
 SPI discovery and rejects scanner mode. Native is never reported as a scanner result.
-These cases exercise GuicedEE's Jakarta annotation bridge, not full CDI compliance.
+These cases exercise Guiced's Jakarta annotation bridge, not full CDI compliance.
 Existing published measurements do not include this new matrix.
 
 ```shell
@@ -167,12 +167,12 @@ awaits a Firebase Admin SDK Firestore write/read. The deterministic vendor serve
 Firestore emulator run locally. No production credentials or vendor account is needed.
 REST/DI, retry/timeout, metrics and OpenAPI/Swagger integrations belong to each framework.
 
-GuicedEE settings live in `guicedee/.env` and `guicedee-scan/.env`. Override them in the
+Guiced settings live in `guicedee/.env` and `guicedee-scan/.env`. Override them in the
 selected application's ignored `.env.local`, process environment or system properties.
 The precedence is system properties, process environment, `.env.local`, `.env`, then
 application annotations, then framework defaults. Quarkus uses its own `application.properties`.
 
-GuicedEE benchmark application classes declare their framework defaults through
+Guiced benchmark application classes declare their framework defaults through
 `@GuiceOptions`, `@HttpServerOptions`, `@VertX`, `@MetricsOptions` and `@TelemetryOptions`,
 including the CDI/config and persistence variants. Application-specific defaults such as
 the upstream URL can use repeatable `@EnvironmentProperty`. Persistence connection values
@@ -203,7 +203,7 @@ without declaring an eligible cross-framework comparison.
 
 Native metadata is a build input, not a report archive. It is tied to the SDK hashes used
 by a passing capability trace. Dependency changes require a fresh trace and metadata import;
-the build rejects stale SDK inputs. See [GuicedEE native](guicedee-native/README.md),
+the build rejects stale SDK inputs. See [Guiced native](guicedee-native/README.md),
 [normal Quarkus native](quarkus-standard/README.md), and the [wrapped SDK control](quarkus-native/README.md).
 
 ## Build timing

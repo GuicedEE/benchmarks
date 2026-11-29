@@ -134,7 +134,7 @@ ENV GUICEDEE_DISCOVERY_MODE=scan
 ENTRYPOINT ["/opt/java/openjdk/bin/benchmark"]
 
 # Independent Quarkus build: only the upstream BOM and published SDK/extension dependencies.
-# Its Maven cache contains no staged GuicedEE artifacts or inherited workspace configuration.
+# Its Maven cache contains no staged Guiced artifacts or inherited workspace configuration.
 FROM quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25@sha256:c0ff31764f70469795db5513d674e4721fd8e7e761beddbff741ef5d84e79ed3 AS quarkus-standard-source
 USER root
 ADD https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/4.0.0-rc-7/apache-maven-4.0.0-rc-7-bin.zip /tmp/maven.zip

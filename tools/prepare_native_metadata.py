@@ -130,6 +130,6 @@ def prepare(repository=None, version=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--repository',type=Path,help='Use the isolated benchmark SDK snapshot instead of host dependencies')
-    parser.add_argument('--version',help='GuicedEE artifact version; defaults to the benchmark POM')
+    parser.add_argument('--version',help='Guiced artifact version; defaults to the benchmark POM')
     args=parser.parse_args()
     prepare(args.repository,args.version)

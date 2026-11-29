@@ -16,7 +16,7 @@ JVM flags: `-Xms128m`, `-Xmx384m`, `-XX:ActiveProcessorCount=2`, `-Dlog4j.shutdo
 
 Startup includes the first completed business transaction. Warm allocation covers the entire measured interval, not one request or retained memory. SQL times are database execution/planning totals and exclude application work, transport and CPU-quota waits. The table counts top-level SQL only; nested foreign-key checks are retained in the JSON and excluded from these totals to avoid double-counting execution time. They are not end-to-end transaction latency. Driver protocols can produce different transaction-control counters, including whether COMMIT appears as a separate statement. These counts do not imply omitted commits; the independent database checks verify committed visibility and rollback for every application.
 
-## GuicedEE startup phases
+## Guiced startup phases
 
 Inclusive phase timings overlap and cannot be added.
 
@@ -48,7 +48,7 @@ SQL counters cover application launch through the first committed graph, excludi
 | micronaut | 35 | 4.31 |
 | quarkus | 30 | 3.55 |
 
-## GuicedEE execution sample locations
+## Guiced execution sample locations
 
 The recording contains 209 startup and 510 warm execution samples. Counts below include any sample containing the method on its stack. Stacks overlap; counts are not elapsed phase times or additive percentages. Zero means that this recording did not sample the method.
 
@@ -77,7 +77,7 @@ The recording contains 209 startup and 510 warm execution samples. Counts below 
 
 These inclusive stack estimates locate work; zero means no allocation sample observed on that stack.
 
-| GuicedEE stack | Startup (MiB) | Warm (MiB) |
+| Guiced stack | Startup (MiB) | Warm (MiB) |
 |---|---:|---:|
 | `com.guicedee.client.scopes.mutiny.CallScopeUniInterceptor.existingScoper` | 0.41 | 0.00 |
 | `com.guicedee.client.scopes.mutiny.CallScopeUniInterceptor$ScopedUniSubscription.<init>` | 0.00 | 0.00 |

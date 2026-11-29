@@ -5,7 +5,7 @@ def select_variants(framework='both', discovery='both', runtime='jre', native=Fa
     if quarkus_dependencies not in ['wrapped', 'standard']:
         raise ValueError('Unknown Quarkus dependency mode')
     if cdi_config and (framework not in ['all', 'both', 'guicedee']):
-        raise ValueError('CDI/config requires a GuicedEE framework selection')
+        raise ValueError('CDI/config requires a Guiced framework selection')
     bases = []
     if framework in ['all', 'both', 'guicedee']:
         if discovery in ['both', 'spi']: bases.append(('guicedee', 'guicedee', 'spi'))

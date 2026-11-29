@@ -32,7 +32,7 @@ class BuildProvenance {
         for (var name : Files.readString(root.resolve("quarkus-standard/target/classpath.txt")).strip().split(":")) {
             var file = Path.of(name);
             var relative = Path.of("/root/.m2/repository").relativize(file);
-            if (relative.toString().startsWith("com/guicedee/")) throw new IllegalStateException("GuicedEE dependency: " + name);
+            if (relative.toString().startsWith("com/guicedee/")) throw new IllegalStateException("Guiced dependency: " + name);
             String hash = sha(file);
             if (nativeBuild && metadataOwners.stream().anyMatch(relative.toString()::startsWith)
                     && (!trace.contains(quote(relative.toString())) || !trace.contains(quote(hash))))

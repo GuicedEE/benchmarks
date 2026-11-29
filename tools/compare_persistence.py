@@ -263,7 +263,7 @@ def main():
     parser.add_argument('--image-tag',default='local')
     parser.add_argument('--postgres-image',default='postgres:17')
     parser.add_argument('--tiered',action='store_true',help='Apply equal C1 tuning to both JVMs')
-    parser.add_argument('--diagnostics',action='store_true',help='Record JFR, GuicedEE phases and PostgreSQL query/plan statistics; ineligible for publication')
+    parser.add_argument('--diagnostics',action='store_true',help='Record JFR, Guiced phases and PostgreSQL query/plan statistics; ineligible for publication')
     args = parser.parse_args()
     if min(args.runs,args.requests)<1 or args.warmup<0: parser.error('Invalid sample counts')
     timestamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')

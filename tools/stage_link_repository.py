@@ -32,7 +32,7 @@ def stage(repository, applications):
             if jar.with_suffix('.pom').exists():
                 copy(jar.with_suffix('.pom'))
     # Parents and BOMs are not in dependency classpaths; only stage the chosen
-    # repository's GuicedEE models, never unrelated source trees or global caches.
+    # repository's Guiced models, never unrelated source trees or global caches.
     for pom in (repository/'com/guicedee').rglob('*.pom'):
         copy(pom)
     for pom in project_repository.rglob('*.pom'):

@@ -1,6 +1,6 @@
 """Run the persistence matrix with interleaved secured Hibernate-parser controls.
 
-Accepts the same arguments as compare_persistence.py. Only GuicedEE control starts
+Accepts the same arguments as compare_persistence.py. Only Guiced control starts
 set GUICEDEE_PERSISTENCE_XML_PARSER=hibernate; descriptor security checks remain on.
 Controls use identical images and fresh databases and are excluded from framework
 ranking rows. Their complete measurements remain in the current raw dataset.
@@ -53,7 +53,7 @@ def main():
         if not run % 2:
             control()
         if run == 1:
-            data['protocol'] += (' Identical-image GuicedEE controls force the secured Hibernate descriptor parser, '
+            data['protocol'] += (' Identical-image Guiced controls force the secured Hibernate descriptor parser, '
                 'alternating before/after default-parser starts in fresh databases; controls are excluded from ranking rows.')
 
     runner.run_start = measured

@@ -31,7 +31,7 @@
         </dependencies>
     </plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
-    <!-- Keep the original model for Quarkus's own enhancement. GuicedEE uses an
+    <!-- Keep the original model for Quarkus's own enhancement. Guiced uses an
          enhanced copy of the same compiled classes, with its JPMS descriptor. -->
     <plugin>
       <groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId>

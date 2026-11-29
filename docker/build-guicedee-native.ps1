@@ -11,4 +11,4 @@ if ($AuditNative) { $buildOptions += '--audit-native' }
 if ($IncludeDesktop) { $buildOptions += '--include-desktop' }
 if ($IncludeCloudControlPlane) { $buildOptions += '--include-cloud-control-plane' }
 & python (Join-Path $benchmarkRoot 'tools/build.py') @buildOptions
-if ($LASTEXITCODE) { throw 'GuicedEE native image build failed' }
+if ($LASTEXITCODE) { throw 'Guiced native image build failed' }

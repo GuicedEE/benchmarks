@@ -86,7 +86,7 @@ def main():
             for variant,label in [('micronaut','Micronaut upstream JVM'),('micronaut-native','Micronaut upstream native'),
                                   ('guicedee-cdi','CDI scanner JVM'),('guicedee-cdi-spi','CDI SPI JVM'),
                                   ('guicedee-cdi-jlink','CDI scanner jlink'),('guicedee-cdi-spi-jlink','CDI SPI jlink'),
-                                  ('guicedee-cdi-native','GuicedEE CDI native')]:
+                                  ('guicedee-cdi-native','Guiced CDI native')]:
                 if variant in variants and not any(p['variant']==variant for p in data['phases']):
                     data['phases'].append(dict(label=label,batch=batch,variant=variant))
         for filename in ['summary.json','environment.json']:

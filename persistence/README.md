@@ -2,7 +2,7 @@
 
 Three independent JVM applications execute the same operations over **15 related entities
 and 19 foreign keys**. Quarkus uses Hibernate ORM with Narayana-managed JTA transactions.
-GuicedEE uses Hibernate Reactive's stateless sessions, explicit writes and resource-local
+Guiced uses Hibernate Reactive's stateless sessions, explicit writes and resource-local
 transactions through the persistence module. Writes use `withStatelessSession` with
 a composed `withTransaction`; Hibernate manages session opening and closing on success
 or failure. Reads also use `withStatelessSession`. Micronaut uses Hibernate ORM with its
@@ -21,7 +21,7 @@ for the distinction between reactive scalability and individual-request performa
 | Project | Role |
 |---|---|
 | `model` | Shared Jakarta Persistence mappings, graph construction and joined read query; JPMS descriptor retained |
-| `guicedee` | Modular GuicedEE application, SPI discovery, `DatabaseModule`, reactive stateless operations |
+| `guicedee` | Modular Guiced application, SPI discovery, `DatabaseModule`, reactive stateless operations |
 | `quarkus` | Independent Quarkus BOM, Hibernate ORM, PostgreSQL JDBC, explicit Narayana extension |
 | `micronaut` | Independent Micronaut platform, Hibernate ORM, HikariCP and Micronaut-managed local transactions |
 | `schema.sql` | Identical schema created before each application launch, then validated by Hibernate |
@@ -32,10 +32,10 @@ AuditEntry. Each graph has one row per entity. Every row has a supplied identifi
 a label and an optimistic-lock version. Associations have explicit foreign keys and
 no cascades. All adapters insert in dependency order and delete in reverse order.
 
-The modular GuicedEE launcher grants explicit read edges between Hibernate ORM and the
+The modular Guiced launcher grants explicit read edges between Hibernate ORM and the
 model module for runtime proxy generation. The model package is opened to Hibernate, and
 the application resolves PostgreSQL's optional SCRAM module. All module descriptors remain
-intact. The model build attaches an `enhanced` classifier for GuicedEE using Hibernate's
+intact. The model build attaches an `enhanced` classifier for Guiced using Hibernate's
 Maven enhancer, following ActivityMaster's parent POM. Quarkus receives the original
 compiled model and performs its normal enhancement. Pre-enhancing Quarkus's input would
 apply two enhancement pipelines to the same bytecode. Both artifacts come from the same
@@ -47,7 +47,7 @@ changing the shared entities. Its read opens a Hibernate session for the same si
 projection query, without an explicit transaction; writes use `@Transactional` and verify
 an active transaction before touching the graph.
 
-GuicedEE reuses the parsed persistence-unit descriptor during factory creation and
+Guiced reuses the parsed persistence-unit descriptor during factory creation and
 avoids speculative pools outside Hibernate's ownership. Common Jakarta Persistence
 descriptors use a streaming XML parser; unsupported descriptor grammar delegates to Hibernate.
 Both paths reject DTDs, external entities, malformed XML and excessive XML complexity.
@@ -100,10 +100,10 @@ its own BOM; Micronaut uses its upstream platform. All runtime images use the sa
 hashes are embedded in each image and retained with results. `--tiered` applies C1 tuning
 equally to all applications; keep that profile separate from default-JVM results.
 
-GuicedEE defaults live in `guicedee/.env`, with environment overrides for `DB_HOST`,
+Guiced defaults live in `guicedee/.env`, with environment overrides for `DB_HOST`,
 `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD`. Quarkus and Micronaut use those same variables.
-The persistence unit resolves GuicedEE's environment placeholders; `Database` only selects
-the PostgreSQL implementation and pool defaults. GuicedEE manages its lifecycle through
+The persistence unit resolves Guiced's environment placeholders; `Database` only selects
+the PostgreSQL implementation and pool defaults. Guiced manages its lifecycle through
 the module binding, without duplicate application startup/destroy service registrations.
 The runner provides its isolated database settings. Each application has a five-connection
 pool, disabled second-level/query caching, disabled statement batching and PostgreSQL's
@@ -137,15 +137,15 @@ It performs 15 inserts, 15 updates, 15 deletes and five joined queries. All resp
 are checked. Timings include HTTP transport, ORM work and transaction completion; they are
 sequential request latencies, not saturation throughput or a bare-database microbenchmark.
 
-Quarkus and Micronaut use managed entities and dirty checking; GuicedEE explicitly updates detached
+Quarkus and Micronaut use managed entities and dirty checking; Guiced explicitly updates detached
 entities in a stateless session. Those differences are part of the requested comparison.
 All use the same graph plan and joined scalar projection for response data, including all
-identifiers, labels, versions and foreign-key values. GuicedEE prepares detached rows from
+identifiers, labels, versions and foreign-key values. Guiced prepares detached rows from
 the projection for explicit updates/deletes, following ActivityMaster's lean stateless
 pattern. Quarkus and Micronaut load managed entities for dirty checking and removal. Their ORM/driver
 stacks can perform different hydration work; runtime versions and dependencies are recorded.
 
-GuicedEE uses `insertAll(0, ...)`, `updateAll(0, ...)` and `deleteAll(0, ...)` inside
+Guiced uses `insertAll(0, ...)`, `updateAll(0, ...)` and `deleteAll(0, ...)` inside
 `withStatelessSession` / `withTransaction`. Hibernate executes the supplied rows in order;
 the explicit zero batch size preserves individual SQL statements. This avoids building a
 separate application-level reactive operator chain for every entity. All writes and the
@@ -168,7 +168,7 @@ python tools/compare_persistence.py --diagnostics --runs 1 --requests 150 --warm
 python tools/profile_persistence.py target/persistence-runs/<batch>
 ```
 
-Diagnostics capture JFR in all JVMs, GuicedEE's inclusive startup phases and PostgreSQL
+Diagnostics capture JFR in all JVMs, Guiced's inclusive startup phases and PostgreSQL
 `pg_stat_statements` execution/planning counters. The summary separates startup through
 the first committed graph from the warmed measurement interval. SQL counters are
 subtracted at the measurement boundaries. JFR allocation weights are estimates and
@@ -178,7 +178,7 @@ profile records the exact JVM flags and counts for selected Hibernate and reques
 Sample counts locate work and do not measure elapsed phase time. Diagnostic timings are affected by instrumentation and
 the publication gate rejects them, even if marked eligible. Full recordings and derived
 summaries stay in ignored `target/`; rerun without `--diagnostics` for comparison tables.
-The GuicedEE log also separates persistence XML parsing, GuicedEE discovery scanning, Hibernate metadata bootstrap,
+The Guiced log also separates persistence XML parsing, Guiced discovery scanning, Hibernate metadata bootstrap,
 mapping-model construction and session-factory construction. Startup SQL counters subtract the prelaunch snapshot,
 so schema preparation is excluded from the reported database execution time.
 

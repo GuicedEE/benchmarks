@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <!-- Deliberately standalone: no GuicedEE parent, BOM, SDK wrappers or native substitutions. -->
+    <!-- Deliberately standalone: no Guiced parent, BOM, SDK wrappers or native substitutions. -->
     <groupId>dev.guicedee.benchmarks</groupId>
     <artifactId>comparison-quarkus-standard</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -22,7 +22,7 @@
                 <groupId>io.quarkus.platform</groupId><artifactId>quarkus-bom</artifactId>
                 <version>${quarkus.version}</version><type>pom</type><scope>import</scope>
             </dependency>
-            <!-- Same top-level SDK version as the GuicedEE fixture, normal transitive resolution. -->
+            <!-- Same top-level SDK version as the Guiced fixture, normal transitive resolution. -->
             <dependency>
                 <groupId>com.google.firebase</groupId><artifactId>firebase-admin</artifactId><version>9.12.0</version>
             </dependency>

@@ -9,21 +9,21 @@ The SDK runtime and clean-build comparisons were rerun after the host boot at **
 <!-- END GENERATED: host-condition -->
 
 <!-- BEGIN GENERATED: headline -->
-GuicedEE native completes the first full business request in **655 ms**, versus **681 ms** for Quarkus native (**3.9% less time**). Warm p50 is **4.93 / 5.19 ms** (GuicedEE / Quarkus). Peak charged memory is **68.57 / 55.30 MiB**; executables are **142.35 / 143.31 MiB**. Micronaut native completes the same first business response in **627 ms**, with warm p50 **5.25 ms**, peak charged memory **85.26 MiB** and a **205.94 MiB** executable. The native sample contains **18 starts and 270 passing capability checks**.
+Guiced native completes the first full business request in **655 ms**, versus **681 ms** for Quarkus native (**3.9% less time**). Warm p50 is **4.93 / 5.19 ms** (Guiced / Quarkus). Peak charged memory is **68.57 / 55.30 MiB**; executables are **142.35 / 143.31 MiB**. Micronaut native completes the same first business response in **627 ms**, with warm p50 **5.25 ms**, peak charged memory **85.26 MiB** and a **205.94 MiB** executable. The native sample contains **18 starts and 270 passing capability checks**.
 <!-- END GENERATED: headline -->
 
 <!-- BEGIN GENERATED: runtime-findings -->
-Micronaut native records the lower median full-business startup; GuicedEE native records the lower warm p50. Quarkus native has the lower peak container memory. The JVM grids separately report HTTP readiness and completion of the cold SDK/Firestore business request, so both startup costs remain visible.
+Micronaut native records the lower median full-business startup; Guiced native records the lower warm p50. Quarkus native has the lower peak container memory. The JVM grids separately report HTTP readiness and completion of the cold SDK/Firestore business request, so both startup costs remain visible.
 <!-- END GENERATED: runtime-findings -->
 
 ## Build performance
 
 <!-- BEGIN GENERATED: build-headline -->
-**Clean JVM build:** GuicedEE SPI compiles in **3.52 s** versus **4.01 s** for Quarkus (**12.4% less time**). Complete runnable JVM packaging takes **4.10 / 6.80 s** (GuicedEE / Quarkus), **39.7% less time**. Medians of 3 clean, offline builds per task; dependency preparation is excluded.
+**Clean JVM build:** Guiced SPI compiles in **3.52 s** versus **4.01 s** for Quarkus (**12.4% less time**). Complete runnable JVM packaging takes **4.10 / 6.80 s** (Guiced / Quarkus), **39.7% less time**. Medians of 3 clean, offline builds per task; dependency preparation is excluded.
 
-**jlink versus native build:** GuicedEE SPI/scanner jlink packages in **18.25 / 17.88 s**, versus **70.91 s** for Quarkus native (**74.3% less time / 74.8% less time**).
+**jlink versus native build:** Guiced SPI/scanner jlink packages in **18.25 / 17.88 s**, versus **70.91 s** for Quarkus native (**74.3% less time / 74.8% less time**).
 
-**Micronaut:** compile **5.68 s**, JVM package **5.85 s**, native package **92.24 s**. GuicedEE SPI JVM packaging uses **30.0% less time**; SPI jlink uses **80.2% less time** than Micronaut native packaging.
+**Micronaut:** compile **5.68 s**, JVM package **5.85 s**, native package **92.24 s**. Guiced SPI JVM packaging uses **30.0% less time**; SPI jlink uses **80.2% less time** than Micronaut native packaging.
 <!-- END GENERATED: build-headline -->
 
 ![Clean compilation and complete packaging](docs/builds.svg)
@@ -31,12 +31,12 @@ Micronaut native records the lower median full-business startup; GuicedEE native
 <!-- BEGIN GENERATED: build-grid -->
 | Artifact | Clean compile (s) | Compile min–max (s) | Complete package (s) | Package min–max (s) | Build baseline | Package difference |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 3.52 | 3.47–3.91 | 4.10 | 3.92–4.19 | Quarkus fast-JAR | -39.7% |
-| GuicedEE scanner / full JDK | 3.72 | 3.33–3.81 | 3.88 | 3.76–4.47 | Quarkus fast-JAR | -42.8% |
+| Guiced SPI / full JDK | 3.52 | 3.47–3.91 | 4.10 | 3.92–4.19 | Quarkus fast-JAR | -39.7% |
+| Guiced scanner / full JDK | 3.72 | 3.33–3.81 | 3.88 | 3.76–4.47 | Quarkus fast-JAR | -42.8% |
 | Quarkus upstream SDKs / fast-JAR | 4.01 | 3.87–4.47 | 6.80 | 6.66–6.89 | Quarkus fast-JAR | Baseline |
-| GuicedEE SPI / application jlink | — | — | 18.25 | 18.14–19.46 | Quarkus native | -74.3% |
-| GuicedEE scanner / application jlink | — | — | 17.88 | 17.41–18.44 | Quarkus native | -74.8% |
-| GuicedEE SPI / native | — | — | 67.86 | 66.25–86.94 | Quarkus native | -4.3% |
+| Guiced SPI / application jlink | — | — | 18.25 | 18.14–19.46 | Quarkus native | -74.3% |
+| Guiced scanner / application jlink | — | — | 17.88 | 17.41–18.44 | Quarkus native | -74.8% |
+| Guiced SPI / native | — | — | 67.86 | 66.25–86.94 | Quarkus native | -4.3% |
 | Quarkus upstream SDKs / native | — | — | 70.91 | 68.84–85.88 | Quarkus native | Baseline |
 | Micronaut upstream SDKs / JVM | 5.68 | 5.12–5.82 | 5.85 | 5.59–6.48 | Quarkus fast-JAR | -13.9% |
 | Micronaut upstream SDKs / native | — | — | 92.24 | 84.91–95.63 | Quarkus native | +30.1% |
@@ -61,7 +61,7 @@ limits. All native compilers use an 8 GiB Java heap. Image construction, artifac
 SDK wrapper builds, metadata tracing and emulator preparation are excluded. The application
 build consumes framework/vendor artifacts, as a developer build would.
 
-Quarkus and Micronaut use their normal upstream dependencies and integrations. GuicedEE uses the prepared
+Quarkus and Micronaut use their normal upstream dependencies and integrations. Guiced uses the prepared
 framework artifacts with the hashes and artifact version recorded in
 [build evidence](results/latest/builds.json). Source hashes, exact commands, Maven/JDK
 versions, every elapsed sample and compiler completion evidence are retained there. The
@@ -75,7 +75,7 @@ the build cohort before it renders the combined comparison.
 <!-- BEGIN GENERATED: build-memory -->
 | Native compiler | Builds | Median peak RSS (GB) | Min–max (GB) |
 | --- | ---: | ---: | ---: |
-| GuicedEE SPI / native | 3 | 8.48 | 8.33–8.53 |
+| Guiced SPI / native | 3 | 8.48 | 8.33–8.53 |
 | Quarkus upstream SDKs / native | 3 | 8.07 | 8.04–8.30 |
 | Micronaut upstream SDKs / native | 3 | 9.65 | 9.52–10.13 |
 <!-- END GENERATED: build-memory -->
@@ -98,25 +98,25 @@ indicates there is no separate compile-only measurement for that project.
 <!-- BEGIN GENERATED: build-runtime -->
 | Artifact | Complete package (s) | Full-business startup (s) | Warm p50 (ms) |
 | --- | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 4.10 | 22.367 | 76.74 |
-| GuicedEE scanner / full JDK | 3.88 | 23.862 | 82.87 |
+| Guiced SPI / full JDK | 4.10 | 22.367 | 76.74 |
+| Guiced scanner / full JDK | 3.88 | 23.862 | 82.87 |
 | Quarkus upstream SDKs / fast-JAR | 6.80 | 23.320 | 38.33 |
-| GuicedEE SPI / application jlink | 18.25 | 13.005 | 76.32 |
-| GuicedEE scanner / application jlink | 17.88 | 13.195 | 74.42 |
-| GuicedEE SPI / native | 67.86 | 0.655 | 4.93 |
+| Guiced SPI / application jlink | 18.25 | 13.005 | 76.32 |
+| Guiced scanner / application jlink | 17.88 | 13.195 | 74.42 |
+| Guiced SPI / native | 67.86 | 0.655 | 4.93 |
 | Quarkus upstream SDKs / native | 70.91 | 0.681 | 5.19 |
 | Micronaut upstream SDKs / JVM | 5.85 | 26.573 | 75.39 |
 | Micronaut upstream SDKs / native | 92.24 | 0.627 | 5.25 |
 <!-- END GENERATED: build-runtime -->
 
 <!-- BEGIN GENERATED: build-findings -->
-GuicedEE's JVM package requires **39.7% less time** than Quarkus fast-JAR.
+Guiced's JVM package requires **39.7% less time** than Quarkus fast-JAR.
 
-**jlink versus native:** SPI/scanner jlink take **18.25 / 17.88 s**. Against Quarkus native's **70.91 s**, that is **74.3% less time / 74.8% less time**; against GuicedEE native's **67.86 s**, it is **73.1% less time / 73.7% less time**.
+**jlink versus native:** SPI/scanner jlink take **18.25 / 17.88 s**. Against Quarkus native's **70.91 s**, that is **74.3% less time / 74.8% less time**; against Guiced native's **67.86 s**, it is **73.1% less time / 73.7% less time**.
 
-The complete GuicedEE native build takes **67.86 s** versus **70.91 s**, or **4.3% less time**. jlink produces a bundled JVM runtime; native builds produce ahead-of-time executables. The runtime grid shows the startup and request-latency tradeoffs for each artifact.
+The complete Guiced native build takes **67.86 s** versus **70.91 s**, or **4.3% less time**. jlink produces a bundled JVM runtime; native builds produce ahead-of-time executables. The runtime grid shows the startup and request-latency tradeoffs for each artifact.
 
-Native build ranges overlap: **66.25–86.94 s** for GuicedEE and **68.84–85.88 s** for Quarkus. With 3 samples each, the median difference does not establish a consistent build-time lead.
+Native build ranges overlap: **66.25–86.94 s** for Guiced and **68.84–85.88 s** for Quarkus. With 3 samples each, the median difference does not establish a consistent build-time lead.
 <!-- END GENERATED: build-findings -->
 
 Runtime columns use the default-JVM cohort and the larger native-only cohort, each under
@@ -136,10 +136,10 @@ measures all three frameworks with rotated/reversed execution order. Full grids 
 <!-- BEGIN GENERATED: overview -->
 | Application | Full JDK default (s) | Full JDK C1 (s) | Application jlink default (s) | Application jlink C1 (s) | Native (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI | [22.367](RESULTS.md#jvm-default) | [13.290](RESULTS.md#jvm-c1) | [13.005](RESULTS.md#jvm-default) | [8.300](RESULTS.md#jvm-c1) | [0.655](RESULTS.md#native-standard) |
-| GuicedEE scanner | [23.862](RESULTS.md#jvm-default) | [13.480](RESULTS.md#jvm-c1) | [13.195](RESULTS.md#jvm-default) | [7.777](RESULTS.md#jvm-c1) | SPI only |
-| GuicedEE CDI SPI | Not measured | Not measured | Not measured | Not measured | Not measured |
-| GuicedEE CDI scanner | Not measured | Not measured | Not measured | Not measured | SPI only |
+| Guiced SPI | [22.367](RESULTS.md#jvm-default) | [13.290](RESULTS.md#jvm-c1) | [13.005](RESULTS.md#jvm-default) | [8.300](RESULTS.md#jvm-c1) | [0.655](RESULTS.md#native-standard) |
+| Guiced scanner | [23.862](RESULTS.md#jvm-default) | [13.480](RESULTS.md#jvm-c1) | [13.195](RESULTS.md#jvm-default) | [7.777](RESULTS.md#jvm-c1) | SPI only |
+| Guiced CDI SPI | Not measured | Not measured | Not measured | Not measured | Not measured |
+| Guiced CDI scanner | Not measured | Not measured | Not measured | Not measured | SPI only |
 | Quarkus / upstream SDKs | [23.320](RESULTS.md#jvm-default) | [14.177](RESULTS.md#jvm-c1) | Not implemented | Not implemented | [0.681](RESULTS.md#native-standard) |
 | Micronaut / upstream SDKs | [26.573](RESULTS.md#jvm-default) | [15.658](RESULTS.md#jvm-c1) | Not implemented | Not implemented | [0.627](RESULTS.md#native-standard) |
 <!-- END GENERATED: overview -->
@@ -176,9 +176,9 @@ validation, all 15 capability checks and all measured requests must pass. Failed
 <a id="native-standard"></a>
 ## Native: normal Quarkus dependencies
 
-This is the primary application comparison: GuicedEE SPI native, Micronaut Platform 5.2.6 and Quarkus with upstream
+This is the primary application comparison: Guiced SPI native, Micronaut Platform 5.2.6 and Quarkus with upstream
 commercetools 20.4.0, Firebase Admin 9.12.0, Quarkus 3.40.1 and Quarkiverse Firebase/Firestore
-2.25.1. Quarkus has no GuicedEE SDK wrappers or framework patches. Native compatibility
+2.25.1. Quarkus has no Guiced SDK wrappers or framework patches. Native compatibility
 metadata and application configuration are described in [the project](quarkus-standard/README.md).
 Micronaut uses its own native support and the same upstream SDK versions; see its
 [application and metadata contract](micronaut/README.md). Business sources match;
@@ -191,19 +191,19 @@ Displayed rows: **18 starts / 270 passing checks / 540 successful measured reque
 
 | Variant | Starts | Ready (s) | First request (ms) | Full business (s) | Full business min–max (s) | First OpenAPI (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / native | 6 | 0.572 | 79.27 | 0.655 | 0.620–0.980 | 3.15 |
+| Guiced SPI / native | 6 | 0.572 | 79.27 | 0.655 | 0.620–0.980 | 3.15 |
 | Quarkus upstream SDKs / native | 6 | 0.579 | 101.72 | 0.681 | 0.661–0.725 | 1.98 |
 | Micronaut upstream SDKs / native | 6 | 0.573 | 54.48 | 0.627 | 0.607–0.665 | 2.53 |
 
 | Variant | Warm p50 (ms) | Warm p95 (ms) | Warm p99 (ms) | Peak memory median (MiB) | Peak memory min–max (MiB) | End memory median (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / native | 4.93 | 28.03 | 30.25 | 68.57 | 68.06–68.93 | 64.98 |
+| Guiced SPI / native | 4.93 | 28.03 | 30.25 | 68.57 | 68.06–68.93 | 64.98 |
 | Quarkus upstream SDKs / native | 5.19 | 28.27 | 33.65 | 55.30 | 55.07–55.62 | 52.10 |
 | Micronaut upstream SDKs / native | 5.25 | 27.60 | 30.86 | 85.26 | 84.41–85.77 | 81.86 |
 <!-- END GENERATED: native-standard -->
 
 <!-- BEGIN GENERATED: native-deltas -->
-| Metric | GuicedEE native | Quarkus native | GuicedEE vs Quarkus | Micronaut native | GuicedEE vs Micronaut |
+| Metric | Guiced native | Quarkus native | Guiced vs Quarkus | Micronaut native | Guiced vs Micronaut |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Full-business startup | 654.68 ms | 681.35 ms | -3.9% | 626.83 ms | +4.4% |
 | First business request | 79.27 ms | 101.72 ms | -22.1% | 54.48 ms | +45.5% |
@@ -215,7 +215,7 @@ Displayed rows: **18 starts / 270 passing checks / 540 successful measured reque
 | Docker local image size | 357.23 MiB | 353.04 MiB | +1.2% | 437.83 MiB | -18.4% |
 <!-- END GENERATED: native-deltas -->
 
-Negative differences mean GuicedEE uses less time or space. Readiness polling is 50 ms,
+Negative differences mean Guiced uses less time or space. Readiness polling is 50 ms,
 so small readiness differences are not precise internal startup measurements. Warm p95/p99
 are medians of per-start percentiles; these sequential samples do not establish sustained
 throughput. First-use outliers remain included. The [native grid](#native-standard) makes
@@ -232,17 +232,17 @@ Displayed rows: **6 starts / 90 passing checks / 6000 successful measured reques
 
 | Variant | Starts | Ready (s) | First request (ms) | Full business (s) | Full business min–max (s) | First OpenAPI (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / native | 3 | 0.578 | 92.65 | 0.669 | 0.651–0.944 | 3.34 |
+| Guiced SPI / native | 3 | 0.578 | 92.65 | 0.669 | 0.651–0.944 | 3.34 |
 | Quarkus upstream SDKs / native | 3 | 0.586 | 125.92 | 0.712 | 0.701–0.717 | 2.13 |
 
 | Variant | Warm p50 (ms) | Warm p95 (ms) | Warm p99 (ms) | Peak memory median (MiB) | Peak memory min–max (MiB) | End memory median (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / native | 4.07 | 28.01 | 40.42 | 78.88 | 77.14–118.12 | 75.04 |
+| Guiced SPI / native | 4.07 | 28.01 | 40.42 | 78.88 | 77.14–118.12 | 75.04 |
 | Quarkus upstream SDKs / native | 4.12 | 27.73 | 41.72 | 80.09 | 79.62–81.73 | 76.65 |
 <!-- END GENERATED: native-extended -->
 
 <!-- BEGIN GENERATED: extended-findings -->
-In this separate 3-start-per-framework cohort, median peak charged memory is **78.88 / 80.09 MiB** (GuicedEE / Quarkus), a GuicedEE difference of **-1.5%**. Its full-business startup medians are **669 / 712 ms**. Keep this smaller startup sample separate from the primary counterbalanced comparison; longer request sequences also change allocation and GC behavior.
+In this separate 3-start-per-framework cohort, median peak charged memory is **78.88 / 80.09 MiB** (Guiced / Quarkus), a Guiced difference of **-1.5%**. Its full-business startup medians are **669 / 712 ms**. Keep this smaller startup sample separate from the primary counterbalanced comparison; longer request sequences also change allocation and GC behavior.
 <!-- END GENERATED: extended-findings -->
 
 ### Native inclusion and allocation profile
@@ -269,7 +269,7 @@ native compilers still use O2, Serial GC, x86-64-v3 and an 8 GiB builder heap.
 [Configuration and overrides](guicedee-native/README.md) describe the scope.
 
 <!-- BEGIN GENERATED: native-profile -->
-| Metric | Current GuicedEE native artifact |
+| Metric | Current Guiced native artifact |
 | --- | ---: |
 | Reachable types | 33,493 |
 | Methods registered for reflection | 53,073 |
@@ -298,7 +298,7 @@ and diagnostic overhead and must not be substituted for the uninstrumented peak 
 <!-- BEGIN GENERATED: native-memory -->
 | Instrumented native process | Starts | End RSS (MiB) | End PSS (MiB) | Anonymous PSS (MiB) | File-backed PSS (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE native | 3 | 160.59 | 159.86 | 59.57 | 100.28 |
+| Guiced native | 3 | 160.59 | 159.86 | 59.57 | 100.28 |
 | Quarkus upstream native | 3 | 129.89 | 129.17 | 42.46 | 86.71 |
 | Micronaut upstream native | 1 | 188.12 | 187.39 | 74.56 | 112.84 |
 <!-- END GENERATED: native-memory -->
@@ -316,21 +316,21 @@ Displayed rows: **18 starts / 270 passing checks / 1800 successful measured requ
 
 | Variant | Starts | Ready (s) | First request (ms) | Full business (s) | Full business min–max (s) | First OpenAPI (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 3 | 9.977 | 12,389.78 | 22.367 | 22.231–23.777 | 186.19 |
-| GuicedEE scanner / full JDK | 3 | 10.774 | 12,896.85 | 23.862 | 22.853–24.538 | 104.10 |
+| Guiced SPI / full JDK | 3 | 9.977 | 12,389.78 | 22.367 | 22.231–23.777 | 186.19 |
+| Guiced scanner / full JDK | 3 | 10.774 | 12,896.85 | 23.862 | 22.853–24.538 | 104.10 |
 | Quarkus upstream SDKs / fast-JAR | 3 | 6.319 | 16,700.57 | 23.320 | 21.960–23.388 | 493.00 |
 | Micronaut upstream SDKs / JVM | 3 | 8.872 | 17,901.20 | 26.573 | 26.089–26.938 | 191.88 |
-| GuicedEE SPI / application jlink | 3 | 8.102 | 4,902.45 | 13.005 | 12.027–13.165 | 101.89 |
-| GuicedEE scanner / application jlink | 3 | 8.222 | 4,697.18 | 13.195 | 12.827–13.280 | 97.53 |
+| Guiced SPI / application jlink | 3 | 8.102 | 4,902.45 | 13.005 | 12.027–13.165 | 101.89 |
+| Guiced scanner / application jlink | 3 | 8.222 | 4,697.18 | 13.195 | 12.827–13.280 | 97.53 |
 
 | Variant | Warm p50 (ms) | Warm p95 (ms) | Warm p99 (ms) | Peak memory median (MiB) | Peak memory min–max (MiB) | End memory median (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 76.74 | 97.30 | 99.63 | 313.46 | 304.61–368.54 | 310.08 |
-| GuicedEE scanner / full JDK | 82.87 | 100.16 | 109.49 | 309.30 | 300.99–379.31 | 305.59 |
+| Guiced SPI / full JDK | 76.74 | 97.30 | 99.63 | 313.46 | 304.61–368.54 | 310.08 |
+| Guiced scanner / full JDK | 82.87 | 100.16 | 109.49 | 309.30 | 300.99–379.31 | 305.59 |
 | Quarkus upstream SDKs / fast-JAR | 38.33 | 95.38 | 99.60 | 278.00 | 275.73–352.39 | 272.01 |
 | Micronaut upstream SDKs / JVM | 75.39 | 100.43 | 192.72 | 305.62 | 299.90–369.29 | 302.39 |
-| GuicedEE SPI / application jlink | 76.32 | 98.03 | 99.59 | 231.16 | 225.23–243.55 | 227.18 |
-| GuicedEE scanner / application jlink | 74.42 | 98.52 | 101.76 | 229.09 | 227.24–231.46 | 224.75 |
+| Guiced SPI / application jlink | 76.32 | 98.03 | 99.59 | 231.16 | 225.23–243.55 | 227.18 |
+| Guiced scanner / application jlink | 74.42 | 98.52 | 101.76 | 229.09 | 227.24–231.46 | 224.75 |
 <!-- END GENERATED: jvm-default -->
 
 <a id="jvm-c1"></a>
@@ -344,21 +344,21 @@ Displayed rows: **18 starts / 270 passing checks / 1800 successful measured requ
 
 | Variant | Starts | Ready (s) | First request (ms) | Full business (s) | Full business min–max (s) | First OpenAPI (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 3 | 6.148 | 7,106.86 | 13.290 | 13.051–13.315 | 41.37 |
-| GuicedEE scanner / full JDK | 3 | 6.273 | 7,207.28 | 13.480 | 12.923–13.852 | 15.65 |
+| Guiced SPI / full JDK | 3 | 6.148 | 7,106.86 | 13.290 | 13.051–13.315 | 41.37 |
+| Guiced scanner / full JDK | 3 | 6.273 | 7,207.28 | 13.480 | 12.923–13.852 | 15.65 |
 | Quarkus upstream SDKs / fast-JAR | 3 | 4.059 | 10,206.56 | 14.177 | 13.869–14.787 | 292.61 |
 | Micronaut upstream SDKs / JVM | 3 | 5.050 | 10,720.66 | 15.658 | 15.651–16.115 | 89.05 |
-| GuicedEE SPI / application jlink | 3 | 5.517 | 2,658.38 | 8.300 | 7.263–8.401 | 85.89 |
-| GuicedEE scanner / application jlink | 3 | 5.186 | 2,591.04 | 7.777 | 7.504–7.928 | 83.14 |
+| Guiced SPI / application jlink | 3 | 5.517 | 2,658.38 | 8.300 | 7.263–8.401 | 85.89 |
+| Guiced scanner / application jlink | 3 | 5.186 | 2,591.04 | 7.777 | 7.504–7.928 | 83.14 |
 
 | Variant | Warm p50 (ms) | Warm p95 (ms) | Warm p99 (ms) | Peak memory median (MiB) | Peak memory min–max (MiB) | End memory median (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / full JDK | 11.70 | 89.50 | 91.32 | 261.80 | 259.95–262.21 | 258.38 |
-| GuicedEE scanner / full JDK | 10.42 | 87.12 | 90.74 | 264.52 | 263.69–264.71 | 260.66 |
+| Guiced SPI / full JDK | 11.70 | 89.50 | 91.32 | 261.80 | 259.95–262.21 | 258.38 |
+| Guiced scanner / full JDK | 10.42 | 87.12 | 90.74 | 264.52 | 263.69–264.71 | 260.66 |
 | Quarkus upstream SDKs / fast-JAR | 10.21 | 86.70 | 90.10 | 242.61 | 242.43–242.65 | 239.24 |
 | Micronaut upstream SDKs / JVM | 9.30 | 88.21 | 90.09 | 258.56 | 258.24–259.45 | 255.38 |
-| GuicedEE SPI / application jlink | 10.42 | 89.03 | 91.90 | 190.82 | 189.64–191.58 | 187.70 |
-| GuicedEE scanner / application jlink | 9.60 | 89.44 | 92.58 | 194.20 | 193.20–195.79 | 190.44 |
+| Guiced SPI / application jlink | 10.42 | 89.03 | 91.90 | 190.82 | 189.64–191.58 | 187.70 |
+| Guiced scanner / application jlink | 9.60 | 89.44 | 92.58 | 194.20 | 193.20–195.79 | 190.44 |
 <!-- END GENERATED: jvm-c1 -->
 
 <a id="relative-differences"></a>
@@ -373,24 +373,24 @@ implied. The byte sizes are compared separately below.
 <!-- BEGIN GENERATED: relative -->
 | Profile | Application mode | Baseline | Ready | Full business | Warm p50 | Warm p95 | Peak memory |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| jvm-default | GuicedEE SPI / full JDK | Quarkus upstream SDKs / fast-JAR | +57.9% | -4.1% | +100.2% | +2.0% | +12.8% |
-| jvm-default | GuicedEE SPI / full JDK | Micronaut upstream SDKs / JVM | +12.5% | -15.8% | +1.8% | -3.1% | +2.6% |
-| jvm-default | GuicedEE scanner / full JDK | Quarkus upstream SDKs / fast-JAR | +70.5% | +2.3% | +116.2% | +5.0% | +11.3% |
-| jvm-default | GuicedEE scanner / full JDK | Micronaut upstream SDKs / JVM | +21.4% | -10.2% | +9.9% | -0.3% | +1.2% |
+| jvm-default | Guiced SPI / full JDK | Quarkus upstream SDKs / fast-JAR | +57.9% | -4.1% | +100.2% | +2.0% | +12.8% |
+| jvm-default | Guiced SPI / full JDK | Micronaut upstream SDKs / JVM | +12.5% | -15.8% | +1.8% | -3.1% | +2.6% |
+| jvm-default | Guiced scanner / full JDK | Quarkus upstream SDKs / fast-JAR | +70.5% | +2.3% | +116.2% | +5.0% | +11.3% |
+| jvm-default | Guiced scanner / full JDK | Micronaut upstream SDKs / JVM | +21.4% | -10.2% | +9.9% | -0.3% | +1.2% |
 | jvm-default | Micronaut upstream SDKs / JVM | Quarkus upstream SDKs / fast-JAR | +40.4% | +13.9% | +96.7% | +5.3% | +9.9% |
-| jvm-default | GuicedEE SPI / application jlink | Quarkus upstream SDKs / fast-JAR | +28.2% | -44.2% | +99.1% | +2.8% | -16.8% |
-| jvm-default | GuicedEE SPI / application jlink | Micronaut upstream SDKs / JVM | -8.7% | -51.1% | +1.2% | -2.4% | -24.4% |
-| jvm-default | GuicedEE scanner / application jlink | Quarkus upstream SDKs / fast-JAR | +30.1% | -43.4% | +94.1% | +3.3% | -17.6% |
-| jvm-default | GuicedEE scanner / application jlink | Micronaut upstream SDKs / JVM | -7.3% | -50.3% | -1.3% | -1.9% | -25.0% |
-| jvm-c1 | GuicedEE SPI / full JDK | Quarkus upstream SDKs / fast-JAR | +51.5% | -6.3% | +14.5% | +3.2% | +7.9% |
-| jvm-c1 | GuicedEE SPI / full JDK | Micronaut upstream SDKs / JVM | +21.7% | -15.1% | +25.7% | +1.5% | +1.3% |
-| jvm-c1 | GuicedEE scanner / full JDK | Quarkus upstream SDKs / fast-JAR | +54.5% | -4.9% | +2.0% | +0.5% | +9.0% |
-| jvm-c1 | GuicedEE scanner / full JDK | Micronaut upstream SDKs / JVM | +24.2% | -13.9% | +12.0% | -1.2% | +2.3% |
+| jvm-default | Guiced SPI / application jlink | Quarkus upstream SDKs / fast-JAR | +28.2% | -44.2% | +99.1% | +2.8% | -16.8% |
+| jvm-default | Guiced SPI / application jlink | Micronaut upstream SDKs / JVM | -8.7% | -51.1% | +1.2% | -2.4% | -24.4% |
+| jvm-default | Guiced scanner / application jlink | Quarkus upstream SDKs / fast-JAR | +30.1% | -43.4% | +94.1% | +3.3% | -17.6% |
+| jvm-default | Guiced scanner / application jlink | Micronaut upstream SDKs / JVM | -7.3% | -50.3% | -1.3% | -1.9% | -25.0% |
+| jvm-c1 | Guiced SPI / full JDK | Quarkus upstream SDKs / fast-JAR | +51.5% | -6.3% | +14.5% | +3.2% | +7.9% |
+| jvm-c1 | Guiced SPI / full JDK | Micronaut upstream SDKs / JVM | +21.7% | -15.1% | +25.7% | +1.5% | +1.3% |
+| jvm-c1 | Guiced scanner / full JDK | Quarkus upstream SDKs / fast-JAR | +54.5% | -4.9% | +2.0% | +0.5% | +9.0% |
+| jvm-c1 | Guiced scanner / full JDK | Micronaut upstream SDKs / JVM | +24.2% | -13.9% | +12.0% | -1.2% | +2.3% |
 | jvm-c1 | Micronaut upstream SDKs / JVM | Quarkus upstream SDKs / fast-JAR | +24.4% | +10.4% | -8.9% | +1.7% | +6.6% |
-| jvm-c1 | GuicedEE SPI / application jlink | Quarkus upstream SDKs / fast-JAR | +35.9% | -41.5% | +2.0% | +2.7% | -21.3% |
-| jvm-c1 | GuicedEE SPI / application jlink | Micronaut upstream SDKs / JVM | +9.3% | -47.0% | +12.0% | +0.9% | -26.2% |
-| jvm-c1 | GuicedEE scanner / application jlink | Quarkus upstream SDKs / fast-JAR | +27.8% | -45.1% | -6.0% | +3.2% | -20.0% |
-| jvm-c1 | GuicedEE scanner / application jlink | Micronaut upstream SDKs / JVM | +2.7% | -50.3% | +3.2% | +1.4% | -24.9% |
+| jvm-c1 | Guiced SPI / application jlink | Quarkus upstream SDKs / fast-JAR | +35.9% | -41.5% | +2.0% | +2.7% | -21.3% |
+| jvm-c1 | Guiced SPI / application jlink | Micronaut upstream SDKs / JVM | +9.3% | -47.0% | +12.0% | +0.9% | -26.2% |
+| jvm-c1 | Guiced scanner / application jlink | Quarkus upstream SDKs / fast-JAR | +27.8% | -45.1% | -6.0% | +3.2% | -20.0% |
+| jvm-c1 | Guiced scanner / application jlink | Micronaut upstream SDKs / JVM | +2.7% | -50.3% | +3.2% | +1.4% | -24.9% |
 <!-- END GENERATED: relative -->
 
 <!-- BEGIN GENERATED: findings -->
@@ -412,15 +412,15 @@ grids above; it is not the same quantity as disk size.
 <!-- BEGIN GENERATED: packaging -->
 | Variant | Evidence group | Docker local image (MiB) | Executable (MiB) | Image ID prefix |
 | --- | ---: | ---: | ---: | ---: |
-| GuicedEE SPI / native | native-standard | 357.23 | 142.35 | `cba41d26ee56` |
+| Guiced SPI / native | native-standard | 357.23 | 142.35 | `cba41d26ee56` |
 | Quarkus upstream SDKs / native | native-standard | 353.04 | 143.31 | `32153f649fea` |
 | Micronaut upstream SDKs / native | native-standard | 437.83 | 205.94 | `a673984bc13a` |
-| GuicedEE SPI / full JDK | jvm-default | 1,027.28 | — | `81dc069a9833` |
-| GuicedEE scanner / full JDK | jvm-default | 1,027.27 | — | `b08deee9eafc` |
+| Guiced SPI / full JDK | jvm-default | 1,027.28 | — | `81dc069a9833` |
+| Guiced scanner / full JDK | jvm-default | 1,027.27 | — | `b08deee9eafc` |
 | Quarkus upstream SDKs / fast-JAR | jvm-default | 976.77 | — | `ff1c796950c8` |
 | Micronaut upstream SDKs / JVM | jvm-default | 964.41 | — | `6418eba79491` |
-| GuicedEE SPI / application jlink | jvm-default | 498.16 | — | `328a1e99248b` |
-| GuicedEE scanner / application jlink | jvm-default | 498.16 | — | `c394e88f4118` |
+| Guiced SPI / application jlink | jvm-default | 498.16 | — | `328a1e99248b` |
+| Guiced scanner / application jlink | jvm-default | 498.16 | — | `c394e88f4118` |
 <!-- END GENERATED: packaging -->
 
 The linked-runtime audit applies specifically to the images in the full JVM matrix:
@@ -460,7 +460,7 @@ not zero cost.
 | SPI jlink | 1 | `20261115-140817` | `328a1e99248b` |
 | Scanner jlink | 1 | `20261115-140817` | `c394e88f4118` |
 | Quarkus upstream JVM | 1 | `20261115-140817` | `ff1c796950c8` |
-| GuicedEE native | 3 | `20261115-125151` | `cba41d26ee56` |
+| Guiced native | 3 | `20261115-125151` | `cba41d26ee56` |
 | Quarkus upstream native | 3 | `20261115-125151` | `32153f649fea` |
 | Micronaut upstream JVM | 1 | `20261115-203340` | `6418eba79491` |
 | Micronaut upstream native | 1 | `20261115-203340` | `a673984bc13a` |
@@ -469,7 +469,7 @@ not zero cost.
 ### Framework startup phases
 
 <!-- BEGIN GENERATED: phase-startup -->
-| Inclusive phase (ms) | SPI JVM | Scanner JVM | SPI jlink | Scanner jlink | GuicedEE native |
+| Inclusive phase (ms) | SPI JVM | Scanner JVM | SPI jlink | Scanner jlink | Guiced native |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Context discovery | 889.69 | 510.58 | 602.26 | 596.62 | 4.60 |
 | Discovery | 0.32 | 594.50 | 0.37 | 500.93 | 0.00 |
@@ -494,11 +494,11 @@ headline native comparison, with instrumentation enabled for the phase capture.
 ### First-use business phases
 
 <!-- BEGIN GENERATED: sdk-headline -->
-**Commercetools first-use initialization:** GuicedEE SPI JVM records **13.995 s** versus **11.503 s** for standard Quarkus JVM: **2.492 s more** (**21.7% more time**). These are instrumented phase diagnostics (GuicedEE n=1, Quarkus n=1), separate from build time and the uninstrumented runtime rankings. The samples identify a first-use cost; they do not establish a general SDK performance ratio. The linked-image SDK scanner reports zero URLs; jlink timings cover the tested workload, not complete SDK mixin/subtype discovery.
+**Commercetools first-use initialization:** Guiced SPI JVM records **13.995 s** versus **11.503 s** for standard Quarkus JVM: **2.492 s more** (**21.7% more time**). These are instrumented phase diagnostics (Guiced n=1, Quarkus n=1), separate from build time and the uninstrumented runtime rankings. The samples identify a first-use cost; they do not establish a general SDK performance ratio. The linked-image SDK scanner reports zero URLs; jlink timings cover the tested workload, not complete SDK mixin/subtype discovery.
 <!-- END GENERATED: sdk-headline -->
 
 <!-- BEGIN GENERATED: phase-workload -->
-| Inclusive phase (ms) | Scanner JVM | SPI JVM | SPI jlink | Scanner jlink | Quarkus upstream JVM | GuicedEE native | Quarkus upstream native | Micronaut upstream JVM | Micronaut upstream native |
+| Inclusive phase (ms) | Scanner JVM | SPI JVM | SPI jlink | Scanner jlink | Quarkus upstream JVM | Guiced native | Quarkus upstream native | Micronaut upstream JVM | Micronaut upstream native |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | JDK HTTP client construction | 1,600.31 | 2,798.89 | 1,194.39 | 1,005.29 | 708.12 | 0.35 | 0.60 | 795.03 | 0.40 |
 | Commercetools client initialization | 9,105.06 | 13,995.06 | 499.97 | 509.15 | 11,502.78 | 42.15 | 38.85 | 12,618.33 | 3.23 |
@@ -525,7 +525,7 @@ mixins and 2,047 annotated SDK subtypes, plus application-defined extensions. Un
 compare discovery with the original scanner and cover mapper options, independent scans,
 nested scopes, context class loaders and cleanup after provider failure.
 
-The GuicedEE JVM images and native/build inputs retain separately identified dependency
+The Guiced JVM images and native/build inputs retain separately identified dependency
 graphs. Shared workload sources are unchanged. Clean builds are freshly measured using
 the staged native-compatible artifacts; the JVM scan-reuse wrapper remains a distinct
 artifact input. The build/runtime tradeoff table identifies those inputs, rather than
@@ -534,7 +534,7 @@ implying the JVM wrapper has been rebuilt as native.
 In the linked images, the SDK's Reflections scanner reports **zero scan URLs**. The complete
 benchmark workload passes, but those runs do not establish full SDK mixin/subtype discovery
 from `jrt:/`. The jlink SDK initialization gap must not be presented as an equivalent full
-model-discovery speedup. This is separate from GuicedEE's own application discovery checks.
+model-discovery speedup. This is separate from Guiced's own application discovery checks.
 
 SDK spans wait for completion of the asynchronous operations. The shared Firestore adapter
 currently waits on SDK futures inside `CompletableFuture.supplyAsync`; both applications
@@ -557,11 +557,11 @@ Measured **2026-11-16**, **default JVM profile**, batch `20261116-165501`. **9 f
 
 | Application | Starts | DB-ready (s) | First transaction (ms) | Launch to committed graph (s) | Full startup min–max (s) | Peak charged memory (MiB) | Hibernate ORM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE reactive stateless | 3 | 12.757 | 2085.06 | 14.842 | 14.630–14.923 | 238.55 | 7.4.15.Final |
+| Guiced reactive stateless | 3 | 12.757 | 2085.06 | 14.842 | 14.630–14.923 | 238.55 | 7.4.15.Final |
 | Quarkus ORM / Narayana | 3 | 10.221 | 1899.50 | 12.246 | 12.028–12.271 | 223.77 | 7.4.9.Final |
 | Micronaut ORM / local transactions | 3 | 15.107 | 1711.93 | 16.819 | 15.648–16.932 | 241.82 | 7.4.10.Final |
 
-| Operation | GuicedEE p50 (ms) | p95 | p99 | Quarkus p50 (ms) | p95 | p99 | Micronaut p50 (ms) | p95 | p99 | GuicedEE vs Quarkus | GuicedEE vs Micronaut |
+| Operation | Guiced p50 (ms) | p95 | p99 | Quarkus p50 (ms) | p95 | p99 | Micronaut p50 (ms) | p95 | p99 | Guiced vs Quarkus | Guiced vs Micronaut |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Joined graph read | 2.53 | 80.61 | 90.40 | 2.36 | 76.67 | 84.71 | 2.70 | 73.65 | 88.00 | +7.6% | -6.0% |
 | Create 15 rows | 5.63 | 89.25 | 95.66 | 6.05 | 81.69 | 96.28 | 8.06 | 90.72 | 97.47 | -7.0% | -30.2% |
@@ -573,27 +573,27 @@ Per-start warm medians expose the variation within this small, CPU-capped cohort
 
 | Application | Start | Read p50 (ms) | Create p50 (ms) | Update p50 (ms) | Delete p50 (ms) | CRUD cycle p50 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GuicedEE reactive stateless | 1 | 2.25 | 5.54 | 5.89 | 5.25 | 81.44 |
+| Guiced reactive stateless | 1 | 2.25 | 5.54 | 5.89 | 5.25 | 81.44 |
 | Quarkus ORM / Narayana | 1 | 2.34 | 6.05 | 6.26 | 5.25 | 83.24 |
 | Micronaut ORM / local transactions | 1 | 2.37 | 6.77 | 7.32 | 6.59 | 96.50 |
 | Micronaut ORM / local transactions | 2 | 3.26 | 8.56 | 13.32 | 8.49 | 99.05 |
 | Quarkus ORM / Narayana | 2 | 2.63 | 6.19 | 7.44 | 5.66 | 81.12 |
-| GuicedEE reactive stateless | 2 | 2.53 | 5.63 | 6.20 | 5.85 | 81.29 |
+| Guiced reactive stateless | 2 | 2.53 | 5.63 | 6.20 | 5.85 | 81.29 |
 | Quarkus ORM / Narayana | 3 | 2.36 | 5.83 | 6.43 | 5.37 | 74.70 |
 | Micronaut ORM / local transactions | 3 | 2.70 | 8.06 | 8.31 | 7.19 | 96.77 |
-| GuicedEE reactive stateless | 3 | 2.63 | 6.57 | 7.44 | 6.24 | 81.33 |
+| Guiced reactive stateless | 3 | 2.63 | 6.57 | 7.44 | 6.24 | 81.33 |
 
-Update p50 spans **5.89–7.44 ms** for GuicedEE and **6.26–7.44 ms** for Quarkus across starts. Every container records CPU throttling; these measurements do not separate database work from quota waits. Individual operation medians do not add up to the median of a complete CRUD cycle.
+Update p50 spans **5.89–7.44 ms** for Guiced and **6.26–7.44 ms** for Quarkus across starts. Every container records CPU throttling; these measurements do not separate database work from quota waits. Individual operation medians do not add up to the median of a complete CRUD cycle.
 
-Against Quarkus, GuicedEE's launch-to-commit median differs by **+21.2%**; its peak charged container memory differs by **+6.6%**. Against Micronaut, those differences are **-11.8%** and **-1.4%**. Negative differences mean less time or memory. Warm percentiles are medians of per-start percentiles. A CRUD cycle includes four HTTP requests, three completed write transactions and one read without an explicit transaction; its latency is not one transaction. Database memory is separate from the application memory figures.
+Against Quarkus, Guiced's launch-to-commit median differs by **+21.2%**; its peak charged container memory differs by **+6.6%**. Against Micronaut, those differences are **-11.8%** and **-1.4%**. Negative differences mean less time or memory. Warm percentiles are medians of per-start percentiles. A CRUD cycle includes four HTTP requests, three completed write transactions and one read without an explicit transaction; its latency is not one transaction. Database memory is separate from the application memory figures.
 
-All three full-JDK applications use the same immutable JDK base, schema, graph/query source and five-connection limit. The database runs separately at 2 CPU / 1 GiB with durable commit settings. Application limits are 250m CPU / 500 MiB. The persistence patterns are Quarkus managed JPA/Narayana, Micronaut managed JPA/local transactions and GuicedEE reactive stateless operations. This is not a distributed-transaction, saturation-throughput, native or jlink result.
+All three full-JDK applications use the same immutable JDK base, schema, graph/query source and five-connection limit. The database runs separately at 2 CPU / 1 GiB with durable commit settings. Application limits are 250m CPU / 500 MiB. The persistence patterns are Quarkus managed JPA/Narayana, Micronaut managed JPA/local transactions and Guiced reactive stateless operations. This is not a distributed-transaction, saturation-throughput, native or jlink result.
 
 [Protocol and reproduction](persistence/README.md) · [All current raw samples](results/latest/persistence.json) · [CSV](docs/persistence-performance.csv) · [Separate diagnostic profile](docs/PERSISTENCE_PROFILE.md)
 
 | Application | Immutable image |
 | --- | ---: |
-| GuicedEE reactive stateless | `sha256:d14c0f3597267352c15258adc1a928821e6bb820ed73efe6033b8dab6969a5a9` |
+| Guiced reactive stateless | `sha256:d14c0f3597267352c15258adc1a928821e6bb820ed73efe6033b8dab6969a5a9` |
 | Quarkus ORM / Narayana | `sha256:0bc7159055535327cd5e298f12265717f1b36bca53ae9aff8dda5117977be753` |
 | Micronaut ORM / local transactions | `sha256:e72f031e28a1cb3ef439b739ac74950e997d1b970340b68b8dc0ec6a43a91d83` |
 
@@ -610,7 +610,7 @@ PostgreSQL image: `sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed88
 | Reactive resilience | Exactly three retry attempts, exhaustion envelope, asynchronous timeout envelope and concurrent readiness observation |
 | Metrics | Application quote counter exists and increments after another request |
 | OpenAPI/Swagger | Generated `/quote` path and working UI, JavaScript bundle and stylesheet |
-| GuicedEE discovery | Requested SPI/scanner mode and both application verticle deployments verified |
+| Guiced discovery | Requested SPI/scanner mode and both application verticle deployments verified |
 
 The gate has 15 checks per start, plus a configuration check for CDI/config variants. Error-envelope parity is explicit for application errors;
 framework-generated malformed/media errors are checked for status, not identical bodies.
@@ -618,7 +618,7 @@ GraphQL here is an outbound SDK call, not an inbound GraphQL server. Firebase he
 Firestore, not every Firebase product.
 
 The comparison covers fourteen Docker variants, including five CDI/config variants.
-GuicedEE scanner native and Quarkus/Micronaut application jlink
+Guiced scanner native and Quarkus/Micronaut application jlink
 are not implemented. Core JMH, sustained throughput, production WAN/TLS, authentication,
 telemetry, Secret Manager and additional SDK products are outside this service workload.
 
@@ -655,21 +655,21 @@ The same image can legitimately appear in more than one profile or dependency ex
 <!-- BEGIN GENERATED: image-identities -->
 | Group | Variant | Immutable Docker image ID |
 | --- | ---: | ---: |
-| native-standard | GuicedEE SPI / native | `sha256:cba41d26ee568443fc067010e607b07b6ddc858fd47599402d0190fd9fb96132` |
+| native-standard | Guiced SPI / native | `sha256:cba41d26ee568443fc067010e607b07b6ddc858fd47599402d0190fd9fb96132` |
 | native-standard | Quarkus upstream SDKs / native | `sha256:32153f649fea73fc6143645f48a1c3969851a318903d308a32a7b3876869ec69` |
 | native-standard | Micronaut upstream SDKs / native | `sha256:a673984bc13a981cbe809c9c6ec8e4f98e2b721d3e04ac5dc411ba3c63cab8f6` |
-| jvm-default | GuicedEE SPI / full JDK | `sha256:81dc069a9833e36a6767e252c9b8a7a3ba611f179b203bf73a833a650a3bdbbd` |
-| jvm-default | GuicedEE scanner / full JDK | `sha256:b08deee9eafc7e07bb6b5d388f1c873c02ae583be7830cfc4cb4ae069672f008` |
+| jvm-default | Guiced SPI / full JDK | `sha256:81dc069a9833e36a6767e252c9b8a7a3ba611f179b203bf73a833a650a3bdbbd` |
+| jvm-default | Guiced scanner / full JDK | `sha256:b08deee9eafc7e07bb6b5d388f1c873c02ae583be7830cfc4cb4ae069672f008` |
 | jvm-default | Quarkus upstream SDKs / fast-JAR | `sha256:ff1c796950c84a86c8bc4f833fb17794bf4d4343ab52b98b51ffc0df436d45a8` |
 | jvm-default | Micronaut upstream SDKs / JVM | `sha256:6418eba79491522196e280c0e9858fa23bea89e0842a7800689c7586463b81f7` |
-| jvm-default | GuicedEE SPI / application jlink | `sha256:328a1e99248b71d99fb4769f9bd477bc9171a09a01d7e7b6c44caa2fd4e0ce6a` |
-| jvm-default | GuicedEE scanner / application jlink | `sha256:c394e88f41189cf0a60fa87df2bd83b41a88ced213c798401834357e208f557a` |
-| jvm-c1 | GuicedEE SPI / full JDK | `sha256:81dc069a9833e36a6767e252c9b8a7a3ba611f179b203bf73a833a650a3bdbbd` |
-| jvm-c1 | GuicedEE scanner / full JDK | `sha256:b08deee9eafc7e07bb6b5d388f1c873c02ae583be7830cfc4cb4ae069672f008` |
+| jvm-default | Guiced SPI / application jlink | `sha256:328a1e99248b71d99fb4769f9bd477bc9171a09a01d7e7b6c44caa2fd4e0ce6a` |
+| jvm-default | Guiced scanner / application jlink | `sha256:c394e88f41189cf0a60fa87df2bd83b41a88ced213c798401834357e208f557a` |
+| jvm-c1 | Guiced SPI / full JDK | `sha256:81dc069a9833e36a6767e252c9b8a7a3ba611f179b203bf73a833a650a3bdbbd` |
+| jvm-c1 | Guiced scanner / full JDK | `sha256:b08deee9eafc7e07bb6b5d388f1c873c02ae583be7830cfc4cb4ae069672f008` |
 | jvm-c1 | Quarkus upstream SDKs / fast-JAR | `sha256:ff1c796950c84a86c8bc4f833fb17794bf4d4343ab52b98b51ffc0df436d45a8` |
 | jvm-c1 | Micronaut upstream SDKs / JVM | `sha256:6418eba79491522196e280c0e9858fa23bea89e0842a7800689c7586463b81f7` |
-| jvm-c1 | GuicedEE SPI / application jlink | `sha256:328a1e99248b71d99fb4769f9bd477bc9171a09a01d7e7b6c44caa2fd4e0ce6a` |
-| jvm-c1 | GuicedEE scanner / application jlink | `sha256:c394e88f41189cf0a60fa87df2bd83b41a88ced213c798401834357e208f557a` |
-| native-extended | GuicedEE SPI / native | `sha256:cba41d26ee568443fc067010e607b07b6ddc858fd47599402d0190fd9fb96132` |
+| jvm-c1 | Guiced SPI / application jlink | `sha256:328a1e99248b71d99fb4769f9bd477bc9171a09a01d7e7b6c44caa2fd4e0ce6a` |
+| jvm-c1 | Guiced scanner / application jlink | `sha256:c394e88f41189cf0a60fa87df2bd83b41a88ced213c798401834357e208f557a` |
+| native-extended | Guiced SPI / native | `sha256:cba41d26ee568443fc067010e607b07b6ddc858fd47599402d0190fd9fb96132` |
 | native-extended | Quarkus upstream SDKs / native | `sha256:32153f649fea73fc6143645f48a1c3969851a318903d308a32a7b3876869ec69` |
 <!-- END GENERATED: image-identities -->

@@ -1,7 +1,7 @@
 # Quarkus with normal upstream dependencies
 
 This standalone Maven application imports Quarkus's BOM directly. It does not inherit
-the GuicedEE BOM, depend on `comparison-common`, or use GuicedEE's SDK wrappers,
+the Guiced BOM, depend on `comparison-common`, or use Guiced's SDK wrappers,
 relocated native metadata or application-specific substitutions from `quarkus-native`.
 The optional wrapped projects provide a control with identical SDK JARs.
 
@@ -20,11 +20,11 @@ Dependencies:
   and [Firestore](https://docs.quarkiverse.io/quarkus-google-cloud-services/main/firestore.html)
   extensions 2.25.1. These are community extensions with their own native support.
 
-The two top-level SDK versions match the GuicedEE fixture. Transitive dependencies resolve
+The two top-level SDK versions match the Guiced fixture. Transitive dependencies resolve
 normally under the Quarkus BOM and extension dependency graph; their versions and JAR hashes
-are deliberately not forced to match GuicedEE's repackaging. Each image records all resolved
+are deliberately not forced to match Guiced's repackaging. Each image records all resolved
 JAR paths/hashes and the actual source contents/hashes in `/app/build-provenance.json`.
-The inventory rejects GuicedEE dependencies and requires both upstream SDK JARs.
+The inventory rejects Guiced dependencies and requires both upstream SDK JARs.
 
 Configuration enables the measured documentation/metrics routes and sets the fixture's
 host/port. It leaves Quarkus's Vert.x pool sizing at its default. Analytics and Dev Services
@@ -69,9 +69,9 @@ always excluded from timings; the finished native executable must pass the same 
 From the repository root:
 
 ```powershell
-# Independent Docker/Maven resolution; no GuicedEE rebuild or SDK staging required.
+# Independent Docker/Maven resolution; no Guiced rebuild or SDK staging required.
 ./docker/build-quarkus-standard.ps1 -Native
-# Reuse the current GuicedEE native image and compare seven alternating fresh starts.
+# Reuse the current Guiced native image and compare seven alternating fresh starts.
 python tools/compare.py --docker --firebase --runtime native --quarkus-dependencies standard --runs 7 --requests 30 --warmup 10
 python tools/summarize_native.py target/runs/<batch>
 # Optional full-JDK SPI/scanner comparison against the standard Quarkus fast-JAR.
@@ -80,7 +80,7 @@ python tools/compare.py --docker --firebase --quarkus-dependencies standard --ru
 
 `standard` is the build and harness default. Select `wrapped` explicitly for the optional
 identical-SDK control. Native images use the same pinned
-Mandrel compiler and OS base as the GuicedEE images. All measured images receive the same
+Mandrel compiler and OS base as the Guiced images. All measured images receive the same
 250m CPU / 500 MiB container limits, heap limits and processor count. Native build work is
 outside the startup timer. Business completion waits for real SDK OAuth, REST, GraphQL and
 Firestore write/read responses; HTTP route readiness is recorded separately.

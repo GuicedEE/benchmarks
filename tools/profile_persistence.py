@@ -124,7 +124,7 @@ def render(report):
              'They are not end-to-end transaction latency. Driver protocols can produce different transaction-control '
              'counters, including whether COMMIT appears as a separate statement. These counts do not imply omitted '
              'commits; the independent database checks verify committed visibility and rollback for every application.', '',
-             '## GuicedEE startup phases', '', 'Inclusive phase timings overlap and cannot be added.', '',
+             '## Guiced startup phases', '', 'Inclusive phase timings overlap and cannot be added.', '',
              '| Phase | Instrumented duration (ms) |', '|---|---:|']
     for row in report['starts']:
         for name,elapsed in row.get('guicedeePhasesMs', {}).items():
@@ -163,7 +163,7 @@ def render(report):
             text.append(f"| {row['variant']} | {sum(q['calls'] for q in sql)} | {sum(q['total_exec_time'] for q in sql):.2f} |")
     for row in report['starts']:
         if row['variant'] != 'guicedee' or 'focusedExecutionSamples' not in row['phases']['startup']: continue
-        text += ['', '## GuicedEE execution sample locations', '',
+        text += ['', '## Guiced execution sample locations', '',
                  f"The recording contains {row['phases']['startup']['executionSamples']} startup and "
                  f"{row['phases']['warm']['executionSamples']} warm execution samples. "
                  'Counts below include any sample containing the method on its stack. '
@@ -174,7 +174,7 @@ def render(report):
             text.append(f"| `{name}` | {count} | {row['phases']['warm']['focusedExecutionSamples'][name]} |")
     text += ['', '## Focused allocation samples', '',
              'These inclusive stack estimates locate work; zero means no allocation sample observed on that stack.', '',
-             '| GuicedEE stack | Startup (MiB) | Warm (MiB) |', '|---|---:|---:|']
+             '| Guiced stack | Startup (MiB) | Warm (MiB) |', '|---|---:|---:|']
     for row in report['starts']:
         if row['variant'] != 'guicedee': continue
         for name,allocated in row['phases']['startup']['focusedAllocationBytes'].items():

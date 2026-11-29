@@ -20,16 +20,16 @@ EVIDENCE_ROOT = ROOT
 LATEST = None
 MIB = 2 ** 20
 LABELS = {
-    'guicedee': 'GuicedEE SPI / full JDK',
-    'guicedee-scan': 'GuicedEE scanner / full JDK',
-    'guicedee-jlink': 'GuicedEE SPI / application jlink',
-    'guicedee-scan-jlink': 'GuicedEE scanner / application jlink',
-    'guicedee-native': 'GuicedEE SPI / native',
-    'guicedee-cdi': 'GuicedEE CDI scanner / full JDK',
-    'guicedee-cdi-spi': 'GuicedEE CDI SPI / full JDK',
-    'guicedee-cdi-jlink': 'GuicedEE CDI scanner / application jlink',
-    'guicedee-cdi-spi-jlink': 'GuicedEE CDI SPI / application jlink',
-    'guicedee-cdi-native': 'GuicedEE CDI SPI / native',
+    'guicedee': 'Guiced SPI / full JDK',
+    'guicedee-scan': 'Guiced scanner / full JDK',
+    'guicedee-jlink': 'Guiced SPI / application jlink',
+    'guicedee-scan-jlink': 'Guiced scanner / application jlink',
+    'guicedee-native': 'Guiced SPI / native',
+    'guicedee-cdi': 'Guiced CDI scanner / full JDK',
+    'guicedee-cdi-spi': 'Guiced CDI SPI / full JDK',
+    'guicedee-cdi-jlink': 'Guiced CDI scanner / application jlink',
+    'guicedee-cdi-spi-jlink': 'Guiced CDI SPI / application jlink',
+    'guicedee-cdi-native': 'Guiced CDI SPI / native',
     'quarkus': 'Quarkus wrapped SDKs / fast-JAR',
     'quarkus-standard': 'Quarkus upstream SDKs / fast-JAR',
     'quarkus-native': 'Quarkus wrapped SDKs / native',
@@ -125,14 +125,14 @@ def build_sections(data):
     native_g = values['guicedee-native']['package']['median']
     native_q = values['quarkus-standard-native']['package']['median']
     headline = (
-        f"**Clean JVM build:** GuicedEE SPI compiles in **{spi['compile']['median']:.2f} s** versus "
+        f"**Clean JVM build:** Guiced SPI compiles in **{spi['compile']['median']:.2f} s** versus "
         f"**{reference['compile']['median']:.2f} s** for Quarkus "
         f"(**{difference(spi['compile']['median'], reference['compile']['median'])}**). "
         f"Complete runnable JVM packaging takes **{spi['package']['median']:.2f} / "
-        f"{reference['package']['median']:.2f} s** (GuicedEE / Quarkus), "
+        f"{reference['package']['median']:.2f} s** (Guiced / Quarkus), "
         f"**{difference(spi['package']['median'], reference['package']['median'])}**. "
         f"Medians of {data['builds']['runs']} clean, offline builds per task; dependency preparation is excluded.\n\n"
-        f"**jlink versus native build:** GuicedEE SPI/scanner jlink packages in "
+        f"**jlink versus native build:** Guiced SPI/scanner jlink packages in "
         f"**{linked_spi:.2f} / {linked_scan:.2f} s**, versus **{native_q:.2f} s** for Quarkus native "
         f"(**{difference(linked_spi, native_q)} / {difference(linked_scan, native_q)}**).")
     rows = []
@@ -149,7 +149,7 @@ def build_sections(data):
     mn = values['micronaut']
     native_m = values['micronaut-native']['package']['median']
     headline += (f"\n\n**Micronaut:** compile **{mn['compile']['median']:.2f} s**, JVM package **{mn['package']['median']:.2f} s**, "
-                 f"native package **{native_m:.2f} s**. GuicedEE SPI JVM packaging uses "
+                 f"native package **{native_m:.2f} s**. Guiced SPI JVM packaging uses "
                  f"**{difference(spi['package']['median'],mn['package']['median'])}**; SPI jlink uses "
                  f"**{difference(linked_spi,native_m)}** than Micronaut native packaging.")
     tradeoffs = []
@@ -163,21 +163,21 @@ def build_sections(data):
     guice_label = 'SPI JVM' if 'SPI JVM' in phases else 'SPI jlink'
     guice = phases[guice_label]['workload']['vendor-client-initialization'] / 1000
     quarkus = phases['Quarkus upstream JVM']['workload']['vendor-client-initialization'] / 1000
-    sdk = (f"**Commercetools first-use initialization:** GuicedEE {guice_label} records **{guice:.3f} s** "
+    sdk = (f"**Commercetools first-use initialization:** Guiced {guice_label} records **{guice:.3f} s** "
            f"versus **{quarkus:.3f} s** for standard Quarkus JVM: **{abs(quarkus-guice):.3f} s {'less' if guice < quarkus else 'more'}** "
            f"(**{difference(guice, quarkus)}**). These are instrumented phase diagnostics "
-           f"(GuicedEE n={phases[guice_label]['starts']}, Quarkus n={phases['Quarkus upstream JVM']['starts']}), "
+           f"(Guiced n={phases[guice_label]['starts']}, Quarkus n={phases['Quarkus upstream JVM']['starts']}), "
            'separate from build time and the uninstrumented runtime rankings. The samples identify a first-use cost; '
            'they do not establish a general SDK performance ratio. The linked-image SDK scanner reports zero URLs; '
            'jlink timings cover the tested workload, not complete SDK mixin/subtype discovery.')
     interpretation = (
-        f"GuicedEE's JVM package requires **{difference(spi['package']['median'], reference['package']['median'])}** "
+        f"Guiced's JVM package requires **{difference(spi['package']['median'], reference['package']['median'])}** "
         'than Quarkus fast-JAR.\n\n'
         f"**jlink versus native:** SPI/scanner jlink take **{linked_spi:.2f} / {linked_scan:.2f} s**. "
         f"Against Quarkus native's **{native_q:.2f} s**, that is **{difference(linked_spi, native_q)} / "
-        f"{difference(linked_scan, native_q)}**; against GuicedEE native's **{native_g:.2f} s**, it is "
+        f"{difference(linked_scan, native_q)}**; against Guiced native's **{native_g:.2f} s**, it is "
         f"**{difference(linked_spi, native_g)} / {difference(linked_scan, native_g)}**.\n\n"
-        f"The complete GuicedEE native build takes **{native_g:.2f} s** versus **{native_q:.2f} s**, "
+        f"The complete Guiced native build takes **{native_g:.2f} s** versus **{native_q:.2f} s**, "
         f"or **{difference(native_g, native_q)}**. jlink produces a bundled JVM runtime; native builds produce "
         'ahead-of-time executables. The runtime grid shows the startup and request-latency tradeoffs for each artifact.')
     native_g_range = values['guicedee-native']['package']
@@ -185,7 +185,7 @@ def build_sections(data):
     if max(native_g_range['minimum'], native_q_range['minimum']) <= min(native_g_range['maximum'], native_q_range['maximum']):
         interpretation += (
             f"\n\nNative build ranges overlap: **{native_g_range['minimum']:.2f}–{native_g_range['maximum']:.2f} s** "
-            f"for GuicedEE and **{native_q_range['minimum']:.2f}–{native_q_range['maximum']:.2f} s** for Quarkus. "
+            f"for Guiced and **{native_q_range['minimum']:.2f}–{native_q_range['maximum']:.2f} s** for Quarkus. "
             f"With {data['builds']['runs']} samples each, the median difference does not establish a consistent build-time lead.")
     sections = {'build-headline': headline, 'build-grid': grid, 'build-findings': interpretation, 'build-runtime': table(
         ['Artifact', 'Complete package (s)', 'Full-business startup (s)', 'Warm p50 (ms)'], tradeoffs),
@@ -353,13 +353,13 @@ def overview(groups, prefix=''):
         return f'[{value}]({prefix}RESULTS.md#{group})'
     return table(['Application', 'Full JDK default (s)', 'Full JDK C1 (s)',
                   'Application jlink default (s)', 'Application jlink C1 (s)', 'Native (s)'], [
-        ['GuicedEE SPI', cell('jvm-default', 'guicedee'), cell('jvm-c1', 'guicedee'),
+        ['Guiced SPI', cell('jvm-default', 'guicedee'), cell('jvm-c1', 'guicedee'),
          cell('jvm-default', 'guicedee-jlink'), cell('jvm-c1', 'guicedee-jlink'), cell('native-standard', 'guicedee-native')],
-        ['GuicedEE scanner', cell('jvm-default', 'guicedee-scan'), cell('jvm-c1', 'guicedee-scan'),
+        ['Guiced scanner', cell('jvm-default', 'guicedee-scan'), cell('jvm-c1', 'guicedee-scan'),
          cell('jvm-default', 'guicedee-scan-jlink'), cell('jvm-c1', 'guicedee-scan-jlink'), 'SPI only'],
-        ['GuicedEE CDI SPI', cell('jvm-default', 'guicedee-cdi-spi'), cell('jvm-c1', 'guicedee-cdi-spi'),
+        ['Guiced CDI SPI', cell('jvm-default', 'guicedee-cdi-spi'), cell('jvm-c1', 'guicedee-cdi-spi'),
          cell('jvm-default', 'guicedee-cdi-spi-jlink'), cell('jvm-c1', 'guicedee-cdi-spi-jlink'), cell('native-standard', 'guicedee-cdi-native')],
-        ['GuicedEE CDI scanner', cell('jvm-default', 'guicedee-cdi'), cell('jvm-c1', 'guicedee-cdi'),
+        ['Guiced CDI scanner', cell('jvm-default', 'guicedee-cdi'), cell('jvm-c1', 'guicedee-cdi'),
          cell('jvm-default', 'guicedee-cdi-jlink'), cell('jvm-c1', 'guicedee-cdi-jlink'), 'SPI only'],
         ['Quarkus / upstream SDKs', cell('jvm-default', 'quarkus-standard'), cell('jvm-c1', 'quarkus-standard'),
          'Not implemented', 'Not implemented', cell('native-standard', 'quarkus-standard-native')],
@@ -389,15 +389,15 @@ def render(data):
         av,bv,cv = (metric(i) for i in [a,b,c])
         delta.append([label, f'{av:.2f} {unit}', f'{bv:.2f} {unit}', f'{(av / bv - 1) * 100:+.1f}%',
                       f'{cv:.2f} {unit}', f'{(av / cv - 1) * 100:+.1f}%'])
-    sections['native-deltas'] = table(['Metric','GuicedEE native','Quarkus native','GuicedEE vs Quarkus',
-                                      'Micronaut native','GuicedEE vs Micronaut'],delta)
+    sections['native-deltas'] = table(['Metric','Guiced native','Quarkus native','Guiced vs Quarkus',
+                                      'Micronaut native','Guiced vs Micronaut'],delta)
     if 'native-extended' in groups:
         extended = groups['native-extended']['variants']
         eg, eq = extended['guicedee-native'], extended['quarkus-standard-native']
         sections['extended-findings'] = (
             f"In this separate {eg['starts']}-start-per-framework cohort, median peak charged memory is "
-            f"**{eg['peakMiB']['median']:.2f} / {eq['peakMiB']['median']:.2f} MiB** (GuicedEE / Quarkus), "
-            f"a GuicedEE difference of **{(eg['peakMiB']['median']/eq['peakMiB']['median']-1)*100:+.1f}%**. "
+            f"**{eg['peakMiB']['median']:.2f} / {eq['peakMiB']['median']:.2f} MiB** (Guiced / Quarkus), "
+            f"a Guiced difference of **{(eg['peakMiB']['median']/eq['peakMiB']['median']-1)*100:+.1f}%**. "
             f"Its full-business startup medians are **{eg['launchToFirstBusinessMs']['median']:.0f} / "
             f"{eq['launchToFirstBusinessMs']['median']:.0f} ms**. Keep this smaller startup sample separate "
             'from the primary counterbalanced comparison; longer request sequences also change allocation and GC behavior.')
@@ -413,13 +413,13 @@ def render(data):
             ('Image heap', profile['image_details']['image_heap']['bytes']/MIB, 'MiB'),
             ('Artifact compiler peak RSS', profile['resource_usage']['memory']['peak_rss_bytes']/MIB, 'MiB')]:
             rows.append([label, f'{value:,.0f}' if unit == 'count' else f'{value:.2f} {unit}'])
-        sections['native-profile'] = table(['Metric', 'Current GuicedEE native artifact'], rows)
+        sections['native-profile'] = table(['Metric', 'Current Guiced native artifact'], rows)
         sections['native-profile'] += (
             '\n\nCompiler counts and peak RSS describe the single build that produced the currently measured '
             'executable. Repeated clean-build time and compiler memory are measured separately in the build grid. '
             '[Current compiler profile](results/latest/native-profile.json).')
     memory = []
-    for label in ['GuicedEE native', 'GuicedEE CDI native', 'Quarkus upstream native', 'Micronaut upstream native']:
+    for label in ['Guiced native', 'Guiced CDI native', 'Quarkus upstream native', 'Micronaut upstream native']:
         if label not in data['phases']: continue
         phase = data['phases'][label]
         if phase.get('processMemoryMiB'):
@@ -430,10 +430,10 @@ def render(data):
             'End PSS (MiB)','Anonymous PSS (MiB)','File-backed PSS (MiB)'],memory)
     startup_change = (a['launchToFirstBusinessMs']['median'] / b['launchToFirstBusinessMs']['median'] - 1) * 100
     sections['headline'] = (
-        f"GuicedEE native completes the first full business request in **{a['launchToFirstBusinessMs']['median']:.0f} ms**, "
+        f"Guiced native completes the first full business request in **{a['launchToFirstBusinessMs']['median']:.0f} ms**, "
         f"versus **{b['launchToFirstBusinessMs']['median']:.0f} ms** for Quarkus native "
         f"(**{abs(startup_change):.1f}% {'less' if startup_change < 0 else 'more'} time**). "
-        f"Warm p50 is **{a['warm']['p50Ms']:.2f} / {b['warm']['p50Ms']:.2f} ms** (GuicedEE / Quarkus). "
+        f"Warm p50 is **{a['warm']['p50Ms']:.2f} / {b['warm']['p50Ms']:.2f} ms** (Guiced / Quarkus). "
         f"Peak charged memory is **{a['peakMiB']['median']:.2f} / {b['peakMiB']['median']:.2f} MiB**; "
         f"executables are **{a['executableMiB']:.2f} / {b['executableMiB']:.2f} MiB**. "
         f"Micronaut native completes the same first business response in **{c['launchToFirstBusinessMs']['median']:.0f} ms**, "
@@ -441,9 +441,9 @@ def render(data):
         f"and a **{c['executableMiB']:.2f} MiB** executable. "
         f"The native sample contains **{sum(i['starts'] for i in native.values())} starts and "
         f"{sum(i['capabilityChecks'] for i in native.values())} passing capability checks**.")
-    candidates = dict(GuicedEE=a,Quarkus=b,Micronaut=c)
+    candidates = dict(Guiced=a,Quarkus=b,Micronaut=c)
     if 'guicedee-cdi-native' in native:
-        candidates['GuicedEE CDI SPI'] = native['guicedee-cdi-native']
+        candidates['Guiced CDI SPI'] = native['guicedee-cdi-native']
     native_startup_winner = min(candidates,key=lambda n:candidates[n]['launchToFirstBusinessMs']['median'])
     native_latency_winner = min(candidates,key=lambda n:candidates[n]['warm']['p50Ms'])
     native_memory_winner = min(candidates,key=lambda n:candidates[n]['peakMiB']['median'])
@@ -515,9 +515,9 @@ def render(data):
         [[label, item['starts'], f"`{item['batch']}`",
           '`' + item['image'].removeprefix('sha256:')[:12] + '`'] for label, item in phases.items()])
     for kind, names, keys in [
-        ('startup', [name for name in ['SPI JVM', 'Scanner JVM', 'SPI jlink', 'Scanner jlink', 'GuicedEE native',
+        ('startup', [name for name in ['SPI JVM', 'Scanner JVM', 'SPI jlink', 'Scanner jlink', 'Guiced native',
                                      'CDI SPI JVM', 'CDI scanner JVM', 'CDI SPI jlink', 'CDI scanner jlink',
-                                     'GuicedEE CDI native'] if name in phases], [
+                                     'Guiced CDI native'] if name in phases], [
             ('Context discovery', 'context-discovery'), ('Discovery', 'discovery'), ('ClassGraph scan', 'classgraph-scan'),
             ('Pre-startup hooks', 'pre-startup'), ('Guice module discovery', 'guice-module-discovery'),
             ('Guice injector creation', 'guice-create-injector'),
@@ -559,7 +559,8 @@ def main():
     evidence = EVIDENCE_ROOT / 'results/latest/measurements.json'
     LATEST = json.loads(evidence.read_text(encoding='utf-8'))
     GROUPS = {name: (value['batches'], value['variants']) for name, value in LATEST['groups'].items()}
-    PHASES = [(v['label'], v['batch'], v['variant']) for v in LATEST['phases']]
+    PHASES = [(re.sub(r'^GuicedEE(?= |$)', 'Guiced', v['label']), v['batch'], v['variant'])
+              for v in LATEST['phases']]
     data = {'measuredOn': LATEST['measuredOn'], 'reportAsOf': LATEST['reportAsOf'],
             'aggregation': 'All starts retained; warm percentiles are medians of per-start percentiles.',
             'groups': {name: collect_group(*config) for name, config in GROUPS.items()}, 'phases': collect_phases()}

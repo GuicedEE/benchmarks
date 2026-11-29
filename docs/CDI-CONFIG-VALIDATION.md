@@ -1,6 +1,6 @@
 # CDI/config runtime validation
 
-Validated on 2026-11-15 against GuicedEE 2.6.0. These are capability smoke runs,
+Validated on 2026-11-15 against Guiced 2.6.0. These are capability smoke runs,
 not performance rankings: one start per variant, three measured requests, one warmup.
 Other workspace jobs were active during validation. Linux runs enforce 0.25 CPU / 500 MiB.
 
@@ -28,7 +28,7 @@ generated module launcher. Native images are Linux ELF executables without a bun
 Two compatibility repairs were required:
 
 - The config loader now handles `jrt:` and native resource URLs in SPI mode, preserving profile pairing.
-- GuicedEE 2.6.0 native recipes exclude obsolete relocated Commercetools Netty adapters; the optional OpenSSL substitution checks that its target exists.
+- Guiced 2.6.0 native recipes exclude obsolete relocated Commercetools Netty adapters; the optional OpenSSL substitution checks that its target exists.
 
 Runtime scanner discovery is unsupported in native mode. Launching the native CDI image
 with `GUICEDEE_DISCOVERY_MODE=scan` was verified to reject startup explicitly. Native

@@ -85,5 +85,5 @@
       "com.commercetools.http.asynchttp.AsyncHttpClientSolutionInfo"
     ]
   },
-  "scope": "Observed upstream commercetools, AsyncHttpClient, Jackson 3 and money types/resources, plus SDK-declared service providers; no GuicedEE wrapper metadata"
+  "scope": "Observed upstream commercetools, AsyncHttpClient, Jackson 3 and money types/resources, plus SDK-declared service providers; no Guiced wrapper metadata"
 }

@@ -32,13 +32,13 @@ def build_chart(data):
               (['guicedee-jlink', 'guicedee-scan-jlink', 'guicedee-cdi-spi-jlink', 'guicedee-cdi-jlink',
                 'guicedee-native', 'guicedee-cdi-native', 'quarkus-standard-native','micronaut-native'],
                'package', 'jlink and native packaging')]
-    labels = {'guicedee':'GuicedEE SPI', 'guicedee-scan':'GuicedEE scanner', 'quarkus-standard':'Quarkus',
-              'guicedee-jlink':'GuicedEE SPI jlink', 'guicedee-scan-jlink':'GuicedEE scanner jlink',
-              'guicedee-native':'GuicedEE SPI native', 'quarkus-standard-native':'Quarkus native',
+    labels = {'guicedee':'Guiced SPI', 'guicedee-scan':'Guiced scanner', 'quarkus-standard':'Quarkus',
+              'guicedee-jlink':'Guiced SPI jlink', 'guicedee-scan-jlink':'Guiced scanner jlink',
+              'guicedee-native':'Guiced SPI native', 'quarkus-standard-native':'Quarkus native',
               'micronaut':'Micronaut','micronaut-native':'Micronaut native',
-              'guicedee-cdi-spi':'GuicedEE CDI SPI', 'guicedee-cdi':'GuicedEE CDI scanner',
-              'guicedee-cdi-spi-jlink':'GuicedEE CDI SPI jlink', 'guicedee-cdi-jlink':'GuicedEE CDI scanner jlink',
-              'guicedee-cdi-native':'GuicedEE CDI SPI native'}
+              'guicedee-cdi-spi':'Guiced CDI SPI', 'guicedee-cdi':'Guiced CDI scanner',
+              'guicedee-cdi-spi-jlink':'Guiced CDI SPI jlink', 'guicedee-cdi-jlink':'Guiced CDI scanner jlink',
+              'guicedee-cdi-native':'Guiced CDI SPI native'}
     fig, axes = plt.subplots(1, 3, figsize=(18, 6.4))
     for ax, (names, goal, title) in zip(axes, groups):
         names = [name for name in names if name in values]
@@ -69,12 +69,12 @@ def build_chart(data):
 def main():
     data = json.loads((ROOT/'docs/current-performance.json').read_text())
     labels_by_name = {
-        'guicedee':'GuicedEE SPI / JVM', 'guicedee-scan':'GuicedEE scanner / JVM',
-        'guicedee-cdi-spi':'GuicedEE CDI SPI / JVM', 'guicedee-cdi':'GuicedEE CDI scanner / JVM',
+        'guicedee':'Guiced SPI / JVM', 'guicedee-scan':'Guiced scanner / JVM',
+        'guicedee-cdi-spi':'Guiced CDI SPI / JVM', 'guicedee-cdi':'Guiced CDI scanner / JVM',
         'quarkus-standard':'Quarkus / JVM', 'micronaut':'Micronaut / JVM',
-        'guicedee-jlink':'GuicedEE SPI / jlink', 'guicedee-scan-jlink':'GuicedEE scanner / jlink',
-        'guicedee-cdi-spi-jlink':'GuicedEE CDI SPI / jlink', 'guicedee-cdi-jlink':'GuicedEE CDI scanner / jlink',
-        'guicedee-native':'GuicedEE SPI / native', 'guicedee-cdi-native':'GuicedEE CDI SPI / native',
+        'guicedee-jlink':'Guiced SPI / jlink', 'guicedee-scan-jlink':'Guiced scanner / jlink',
+        'guicedee-cdi-spi-jlink':'Guiced CDI SPI / jlink', 'guicedee-cdi-jlink':'Guiced CDI scanner / jlink',
+        'guicedee-native':'Guiced SPI / native', 'guicedee-cdi-native':'Guiced CDI SPI / native',
         'quarkus-standard-native':'Quarkus / native', 'micronaut-native':'Micronaut / native'}
     available = {**data['groups']['jvm-default']['variants'], **data['groups']['native-standard']['variants']}
     names = [name for name in labels_by_name if name in available]
@@ -100,7 +100,7 @@ def main():
         for index, value in enumerate(seconds):
             ax.text(value+maximum*.02, index, f'{value:.3f} s', va='center', fontsize=9)
     axes[0].invert_yaxis()
-    fig.suptitle('GuicedEE, Quarkus and Micronaut', x=.02, ha='left', fontsize=15, fontweight='bold')
+    fig.suptitle('Guiced, Quarkus and Micronaut', x=.02, ha='left', fontsize=15, fontweight='bold')
     native_starts = data['groups']['native-standard']['variants']['guicedee-native']['starts']
     fig.text(.02,.02,'250m CPU / 500 MiB · 3 JVM starts per mode/profile · commercetools + GraphQL + Firestore\n'
              f'Native rows repeat the separate native cohort ({native_starts} starts/variant); native has no JIT.\n'
@@ -133,9 +133,9 @@ def persistence_chart(data):
             error=[[v-low for v,low in zip(values,lower)],[high-v for v,high in zip(values,upper)]]
         ax.barh(range(len(names)),values,color=[color(n) for n in names],height=.5,
                 xerr=error,ecolor='#374151',capsize=3)
-        ax.set_yticks(range(len(names)),['GuicedEE stateless','Quarkus Narayana','Micronaut ORM'])
+        ax.set_yticks(range(len(names)),['Guiced stateless','Quarkus Narayana','Micronaut ORM'])
         ax.invert_yaxis();ax.set_xlim(0,max(upper)*1.35)
-        ax.set_title(title+f'\nGuicedEE vs Quarkus {(values[0]/values[1]-1)*100:+.1f}%',loc='left',fontsize=11,fontweight='bold');ax.set_xlabel(unit)
+        ax.set_title(title+f'\nGuiced vs Quarkus {(values[0]/values[1]-1)*100:+.1f}%',loc='left',fontsize=11,fontweight='bold');ax.set_xlabel(unit)
         ax.spines[['top','right','left']].set_visible(False);ax.grid(axis='x',alpha=.15);ax.set_axisbelow(True)
         for index,value in enumerate(values):ax.text(upper[index]+max(upper)*.025,index,f'{value:.3f}',va='center',fontsize=9)
     if has_control:

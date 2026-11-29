@@ -30,11 +30,11 @@ def verify_framework(repository, version, native=False):
     """Reject an incompatible published/local artifact before a long build starts."""
     client = repository / f'guiced/net/client/{version}/client-{version}.jar'
     if not client.is_file():
-        raise ValueError(f'Missing {client}. Resolve the GuicedEE version under test into the selected '
+        raise ValueError(f'Missing {client}. Resolve the Guiced version under test into the selected '
                          'Maven repository first. See RUNNING.md#guicedee-artifacts.')
     with zipfile.ZipFile(client) as jar:
         if 'com/guicedee/client/services/IGuiceDiscovery.class' not in jar.namelist():
-            raise ValueError(f'GuicedEE {version} in {repository} lacks IGuiceDiscovery. '
+            raise ValueError(f'Guiced {version} in {repository} lacks IGuiceDiscovery. '
                              'Select compatible framework artifacts with --guicedee-version.')
     if native and not (repository / f'guiced/net/native-image/{version}/native-image-{version}.jar').is_file():
         raise ValueError(f'Native mode requires guiced.net:native-image:{version} in {repository}. '
@@ -53,19 +53,19 @@ def main():
     parser.add_argument('--maven', default=shutil.which('mvn'))
     parser.add_argument('--tag', default='local')
     parser.add_argument('--skip-emulator', action='store_true')
-    parser.add_argument('--trace-directory', type=Path, help='Fresh GuicedEE native capability trace')
+    parser.add_argument('--trace-directory', type=Path, help='Fresh Guiced native capability trace')
     parser.add_argument('--cdi-trace-directory', type=Path, help='Successful CDI/config SPI capability trace for native metadata')
     parser.add_argument('--audit-native', action='store_true')
     parser.add_argument('--include-desktop', action='store_true')
     parser.add_argument('--include-cloud-control-plane', action='store_true',
-                        help='Retain optional Firebase gRPC xDS/RLS/grpclb/Google C2P providers in GuicedEE native')
+                        help='Retain optional Firebase gRPC xDS/RLS/grpclb/Google C2P providers in Guiced native')
     parser.add_argument('--full-sdk-reflection', action='store_true',
-                        help='Retain all traced SDK model queries and protobuf parse reflection roots in GuicedEE native')
-    parser.add_argument('--cdi-config', action='store_true', help='Include the GuicedEE Jakarta CDI/application.properties cases')
+                        help='Retain all traced SDK model queries and protobuf parse reflection roots in Guiced native')
+    parser.add_argument('--cdi-config', action='store_true', help='Include the Guiced Jakarta CDI/application.properties cases')
     args = parser.parse_args()
     variants = select_variants(args.framework, 'both', args.runtime, args.native, args.quarkus_dependencies, args.cdi_config)
     if not variants:
-        parser.error('No supported variants selected; application jlink is GuicedEE-only')
+        parser.error('No supported variants selected; application jlink is Guiced-only')
     native = any(v['runtime'] == 'native' for v in variants)
     if native and not args.docker:
         parser.error('Native builds require --docker (Linux compiler/runtime)')

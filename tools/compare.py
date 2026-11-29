@@ -324,7 +324,7 @@ def main():
     parser.add_argument('--docker',action='store_true',help='Use built Linux images with enforced 250m CPU / 500Mi RAM')
     parser.add_argument('--discovery',choices=['scan','spi','both'],default='both',help='Select separate SPI/scanner artifacts; default compares both')
     parser.add_argument('--runtime',choices=['jre','jlink','both','native'],default='jre',help='JVM, linked application, or native executables (Docker only)')
-    parser.add_argument('--native',action='store_true',help='Include the separate GuicedEE SPI and Quarkus native projects in the selected matrix')
+    parser.add_argument('--native',action='store_true',help='Include the separate Guiced SPI and Quarkus native projects in the selected matrix')
     parser.add_argument('--framework',choices=['all','both','guicedee','quarkus','micronaut'],default='all')
     parser.add_argument('--quarkus-dependencies', choices=['wrapped','standard'], default='standard',
                         help='standard uses the independent upstream-SDK Quarkus project; wrapped preserves historical batches')
@@ -333,7 +333,7 @@ def main():
     parser.add_argument('--baseline-image-tag',help='Alternate a baseline tag with --image-tag in the same Docker batch')
     parser.add_argument('--reverse-initial-order',action='store_true',help='Reverse the initial variant order for an independently counterbalanced batch')
     parser.add_argument('--initial-heap',default='128m',help='Initial heap for every selected variant; retained in the result flags')
-    parser.add_argument('--cdi-config', action='store_true', help='Include the GuicedEE Jakarta CDI/application.properties cases')
+    parser.add_argument('--cdi-config', action='store_true', help='Include the Guiced Jakarta CDI/application.properties cases')
     args=parser.parse_args()
     if min(args.runs,args.requests)<1 or args.warmup<0: parser.error('Invalid run/request counts')
     if not re.fullmatch(r'[1-9][0-9]*[mMgG]',args.initial_heap): parser.error('Initial heap must be a positive size such as 32m')
@@ -345,7 +345,7 @@ def main():
         if not args.docker: parser.error('Paired image comparisons require --docker')
         try: variants = paired_image_variants(variants,args.baseline_image_tag,args.image_tag)
         except ValueError as error: parser.error(str(error))
-    if not variants: parser.error('No supported variants selected; GuicedEE native requires SPI discovery and application jlink is GuicedEE-only')
+    if not variants: parser.error('No supported variants selected; Guiced native requires SPI discovery and application jlink is Guiced-only')
     if args.reverse_initial_order: variants.reverse()
     if any(v['runtime']=='native' for v in variants) and not args.docker:
         parser.error('Native comparison requires --docker (the executable is built for Linux)')

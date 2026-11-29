@@ -1,4 +1,4 @@
-"""Publish compiler inclusion data for the currently measured GuicedEE native image."""
+"""Publish compiler inclusion data for the currently measured Guiced native image."""
 import argparse
 import hashlib
 import json

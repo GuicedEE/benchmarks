@@ -1,4 +1,4 @@
-"""Prepare native inputs from a successful GuicedEE trace and the isolated SDK snapshot."""
+"""Prepare native inputs from a successful Guiced trace and the isolated SDK snapshot."""
 import argparse
 import hashlib
 import json
@@ -24,7 +24,7 @@ def prepare(trace=None, source_repository=None, version=None, cdi_config=False):
     diagnostic=json.loads((trace/'diagnostic.json' if trace else manifest_path).read_text())
     check_count=len(diagnostic.get('checks',{})) if trace else diagnostic.get('capabilityCount',0)
     if not diagnostic.get('allCapabilitiesPassed') or check_count!=expected_checks:
-        raise ValueError('Native metadata requires a successful full GuicedEE capability trace')
+        raise ValueError('Native metadata requires a successful full Guiced capability trace')
     sdk_inputs=[]
     for sdk in ['firebase-admin','commercetools']:
         jar=repository/f'guiced/net/services/{sdk}/{version}/{sdk}-{version}.jar'
@@ -91,7 +91,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('trace',type=Path,nargs='?',help='Fresh agent trace, or reuse committed metadata for the exact recorded SDKs')
     parser.add_argument('--repository',type=Path,help='Maven repository containing the framework artifacts under test')
-    parser.add_argument('--version',help='GuicedEE artifact version; defaults to the benchmark POM')
+    parser.add_argument('--version',help='Guiced artifact version; defaults to the benchmark POM')
     parser.add_argument('--cdi-config', action='store_true')
     args=parser.parse_args()
     prepare(args.trace,args.repository,args.version,args.cdi_config)

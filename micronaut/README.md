@@ -27,7 +27,7 @@ and 8 GiB compiler heap as the other native applications.
 Native SDK metadata comes from exercising the full capability workload with the GraalVM
 tracing agent. Micronaut and Google Cloud retain their published native support; the
 additional metadata describes exercised upstream SDK reflection and declared service
-providers. No GuicedEE wrappers or Quarkus extensions are dependencies of this project.
+providers. No Guiced wrappers or Quarkus extensions are dependencies of this project.
 
 To refresh metadata after SDK changes, build the JVM image, obtain the agent library from
 the pinned Mandrel image, then run:

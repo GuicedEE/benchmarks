@@ -95,7 +95,7 @@ def main():
         'declaredSdkProviders':providers,
         'scope':'Observed upstream commercetools, AsyncHttpClient, Jackson 3 and money types/resources, plus SDK-declared service providers; '
                 + ('observed Firebase/auth/API-client/Firestore reflection; ' if args.framework == 'micronaut' else '')
-                + 'no GuicedEE wrapper metadata'
+                + 'no Guiced wrapper metadata'
     },indent=2)+'\n')
     print({key:len(value) for key,value in metadata.items()})
 

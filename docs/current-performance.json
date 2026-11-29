@@ -14,7 +14,7 @@
       "requestsPerStart": 30,
       "variants": {
         "guicedee-native": {
-          "label": "GuicedEE SPI / native",
+          "label": "Guiced SPI / native",
           "starts": 6,
           "capabilityChecks": 90,
           "measuredRequests": 180,
@@ -182,7 +182,7 @@
       "requestsPerStart": 100,
       "variants": {
         "guicedee": {
-          "label": "GuicedEE SPI / full JDK",
+          "label": "Guiced SPI / full JDK",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -231,7 +231,7 @@
           "executableMiB": null
         },
         "guicedee-scan": {
-          "label": "GuicedEE scanner / full JDK",
+          "label": "Guiced scanner / full JDK",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -378,7 +378,7 @@
           "executableMiB": null
         },
         "guicedee-jlink": {
-          "label": "GuicedEE SPI / application jlink",
+          "label": "Guiced SPI / application jlink",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -427,7 +427,7 @@
           "executableMiB": null
         },
         "guicedee-scan-jlink": {
-          "label": "GuicedEE scanner / application jlink",
+          "label": "Guiced scanner / application jlink",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -488,7 +488,7 @@
       "requestsPerStart": 100,
       "variants": {
         "guicedee": {
-          "label": "GuicedEE SPI / full JDK",
+          "label": "Guiced SPI / full JDK",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -537,7 +537,7 @@
           "executableMiB": null
         },
         "guicedee-scan": {
-          "label": "GuicedEE scanner / full JDK",
+          "label": "Guiced scanner / full JDK",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -684,7 +684,7 @@
           "executableMiB": null
         },
         "guicedee-jlink": {
-          "label": "GuicedEE SPI / application jlink",
+          "label": "Guiced SPI / application jlink",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -733,7 +733,7 @@
           "executableMiB": null
         },
         "guicedee-scan-jlink": {
-          "label": "GuicedEE scanner / application jlink",
+          "label": "Guiced scanner / application jlink",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 300,
@@ -794,7 +794,7 @@
       "requestsPerStart": 1000,
       "variants": {
         "guicedee-native": {
-          "label": "GuicedEE SPI / native",
+          "label": "Guiced SPI / native",
           "starts": 3,
           "capabilityChecks": 45,
           "measuredRequests": 3000,
@@ -1223,7 +1223,7 @@
         "Pss_File": 26.572265625
       }
     },
-    "GuicedEE native": {
+    "Guiced native": {
       "batch": "20261115-125151",
       "variant": "guicedee-native",
       "starts": 3,
