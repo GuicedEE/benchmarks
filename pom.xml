@@ -22,12 +22,12 @@
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
         <quarkus.version>3.40.1</quarkus.version>
     </properties>
     <dependencyManagement>
         <dependencies>
-            <dependency><groupId>guiced.net</groupId><artifactId>bom</artifactId><version>${guicedee.version}</version><type>pom</type><scope>import</scope></dependency>
+            <dependency><groupId>guiced.net</groupId><artifactId>bom</artifactId><version>${guiced.version}</version><type>pom</type><scope>import</scope></dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-annotations</artifactId>

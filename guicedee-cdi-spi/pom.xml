@@ -36,7 +36,7 @@
             <groupId>guiced.net</groupId>
             <artifactId>fault-tolerance</artifactId>
         </dependency>
-        <dependency><groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>${guicedee.version}</version></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>${guiced.version}</version></dependency>
         <dependency><groupId>guiced.net</groupId><artifactId>config</artifactId></dependency>
     </dependencies>
 </project>

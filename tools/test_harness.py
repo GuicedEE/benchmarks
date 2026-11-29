@@ -185,7 +185,9 @@ class HarnessTest(unittest.TestCase):
                 self.assertIn('dependency:copy-dependencies', invocation)
             if variant == 'quarkus-standard-native':
                 self.assertIn('-Pnative', invocation)
-                self.assertNotIn('-Dguicedee.version=2.6.0', invocation)
+                self.assertNotIn('-Dguiced.version=2.6.0', invocation)
+            if variant.startswith('guicedee'):
+                self.assertIn('-Dguiced.version=2.6.0', invocation)
             if variant.startswith('guicedee-cdi'):
                 profile = next(a for a in invocation if a.startswith('-P'))
                 self.assertIn('cdi-config', profile)

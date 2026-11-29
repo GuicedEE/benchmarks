@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def framework_version():
     pom = ET.parse(ROOT / 'pom.xml')
-    return pom.findtext('{*}properties/{*}guicedee.version')
+    return pom.findtext('{*}properties/{*}guiced.version')
 
 
 def run(command):
@@ -80,7 +80,7 @@ def main():
         if not re.search(r'Apache Maven 4\.', version):
             parser.error('Maven 4 is required')
     mvn = [args.maven, '-B', '-ntp', f'-Dmaven.repo.local={repository}',
-           f'-Dguicedee.version={args.guicedee_version}']
+           f'-Dguiced.version={args.guicedee_version}']
     if guicedee or wrapped:
         # Let Maven resolve released inputs normally. Never source them from a sibling checkout.
         for artifact in ['client'] + (['native-image'] if native and guicedee else []):

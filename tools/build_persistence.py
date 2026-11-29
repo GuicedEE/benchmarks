@@ -27,7 +27,7 @@ def main():
     args = parser.parse_args()
     if not args.maven: parser.error('Maven 4 is required')
     mvn = [args.maven, '-B', '-ntp', f'-Dmaven.repo.local={args.maven_repository.resolve()}',
-           f'-Dguicedee.version={args.guicedee_version}']
+           f'-Dguiced.version={args.guicedee_version}']
     def run(command):
         print('+', subprocess.list2cmdline([str(v) for v in command]), flush=True)
         subprocess.run(command, cwd=ROOT, check=True)

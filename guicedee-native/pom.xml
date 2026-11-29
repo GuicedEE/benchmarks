@@ -5,7 +5,7 @@
     <dependencies>
         <!-- The existing application JAR is used unchanged, including its module descriptor. -->
         <dependency><groupId>dev.guicedee.benchmarks</groupId><artifactId>comparison-guicedee</artifactId><version>${project.version}</version></dependency>
-        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>${guicedee.version}</version></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>${guiced.version}</version></dependency>
         <dependency><groupId>org.graalvm.sdk</groupId><artifactId>nativeimage</artifactId><version>25.0.4.1</version><scope>provided</scope></dependency>
     </dependencies>
     <build>

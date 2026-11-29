@@ -35,7 +35,7 @@ def command(variant, goal, version, maven='mvn', offline=True):
         if variant.endswith('-native'):
             args += ['-Pnative']
     else:
-        args += [f'-Dguicedee.version={version}', '-pl', variant, '-am']
+        args += [f'-Dguiced.version={version}', '-pl', variant, '-am']
         profiles = ['cdi-config'] if variant.startswith('guicedee-cdi') else []
         if variant.endswith('-jlink'):
             profiles += ['cdi-jlink' if variant.startswith('guicedee-cdi') else 'jlink']
@@ -137,7 +137,7 @@ def main():
     parser.add_argument('--runs', type=int, default=3)
     parser.add_argument('--variants', nargs='+', choices=VARIANTS)
     parser.add_argument('--cdi-config', action='store_true', help='Include all five CDI/config artifact modes')
-    parser.add_argument('--guicedee-version', default=ET.parse(ROOT/'pom.xml').findtext('{*}properties/{*}guicedee.version'))
+    parser.add_argument('--guicedee-version', default=ET.parse(ROOT/'pom.xml').findtext('{*}properties/{*}guiced.version'))
     parser.add_argument('--maven', default=shutil.which('mvn') or 'mvn')
     parser.add_argument('--maven-repository', type=Path)
     parser.add_argument('--output', type=Path)

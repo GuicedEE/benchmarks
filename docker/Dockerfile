@@ -74,7 +74,7 @@ COPY guicedee-jlink/ guicedee-jlink/
 COPY guicedee-scan-jlink/ guicedee-scan-jlink/
 
 FROM maven-build-base AS application-build
-RUN mvn -B -ntp -pl guicedee-jlink,guicedee-scan-jlink -am package -Pjlink -Dguicedee.version=$GUICEDEE_VERSION -DskipTests
+RUN mvn -B -ntp -pl guicedee-jlink,guicedee-scan-jlink -am package -Pjlink -Dguiced.version=$GUICEDEE_VERSION -DskipTests
 
 FROM common-os AS guicedee-jlink
 COPY --from=application-build /src/guicedee-jlink/target/maven-jlink/default /opt/java/openjdk
@@ -91,7 +91,7 @@ WORKDIR /src
 COPY quarkus-native/src/ quarkus-native/src/
 COPY quarkus-native/native-metadata-inputs.json quarkus-native/native-metadata-inputs.json
 RUN native-image --version > /native-build-info.txt && \
-    /opt/maven/bin/mvn -B -ntp -pl quarkus-native -am package -Pnative,wrapped-control -Dguicedee.version=$GUICEDEE_VERSION -DskipTests && \
+    /opt/maven/bin/mvn -B -ntp -pl quarkus-native -am package -Pnative,wrapped-control -Dguiced.version=$GUICEDEE_VERSION -DskipTests && \
     sha256sum /src/quarkus-native/target/*-runner >> /native-build-info.txt
 
 FROM common-os AS quarkus-native
@@ -117,7 +117,7 @@ ARG NATIVE_DESKTOP=false
 ARG NATIVE_CLOUD_CONTROL_PLANE=false
 ARG NATIVE_FULL_REFLECTION=false
 FROM guicedee-native-source AS guicedee-native-build
-RUN NATIVE_AUDIT=$NATIVE_AUDIT NATIVE_DESKTOP=$NATIVE_DESKTOP NATIVE_CLOUD_CONTROL_PLANE=$NATIVE_CLOUD_CONTROL_PLANE NATIVE_FULL_REFLECTION=$NATIVE_FULL_REFLECTION /opt/maven/bin/mvn -B -ntp -pl guicedee-native -am package -Pnative,native-app -Dguicedee.version=$GUICEDEE_VERSION -DskipTests
+RUN NATIVE_AUDIT=$NATIVE_AUDIT NATIVE_DESKTOP=$NATIVE_DESKTOP NATIVE_CLOUD_CONTROL_PLANE=$NATIVE_CLOUD_CONTROL_PLANE NATIVE_FULL_REFLECTION=$NATIVE_FULL_REFLECTION /opt/maven/bin/mvn -B -ntp -pl guicedee-native -am package -Pnative,native-app -Dguiced.version=$GUICEDEE_VERSION -DskipTests
 
 FROM common-os AS guicedee-native
 COPY --from=guicedee-native-build /src/guicedee-native/target/application /app/application
@@ -230,7 +230,7 @@ COPY guicedee-cdi-spi/pom.xml guicedee-cdi-spi/pom.xml
 COPY guicedee-cdi-spi/src/ guicedee-cdi-spi/src/
 COPY guicedee-cdi-jlink/pom.xml guicedee-cdi-jlink/pom.xml
 COPY guicedee-cdi-spi-jlink/pom.xml guicedee-cdi-spi-jlink/pom.xml
-RUN mvn -B -ntp -pl guicedee-cdi-jlink,guicedee-cdi-spi-jlink -am package -Pcdi-config,cdi-jlink -Dguicedee.version=$GUICEDEE_VERSION -DskipTests
+RUN mvn -B -ntp -pl guicedee-cdi-jlink,guicedee-cdi-spi-jlink -am package -Pcdi-config,cdi-jlink -Dguiced.version=$GUICEDEE_VERSION -DskipTests
 
 FROM common-os AS guicedee-cdi-jlink
 COPY --from=cdi-application-build /src/guicedee-cdi-jlink/target/maven-jlink/default /opt/java/openjdk
@@ -250,7 +250,7 @@ COPY guicedee-cdi/src/ guicedee-cdi/src/
 COPY guicedee-cdi-spi/pom.xml guicedee-cdi-spi/pom.xml
 COPY guicedee-cdi-spi/src/ guicedee-cdi-spi/src/
 COPY guicedee-cdi-native/ guicedee-cdi-native/
-RUN NATIVE_AUDIT=$NATIVE_AUDIT NATIVE_DESKTOP=$NATIVE_DESKTOP NATIVE_CLOUD_CONTROL_PLANE=$NATIVE_CLOUD_CONTROL_PLANE NATIVE_FULL_REFLECTION=$NATIVE_FULL_REFLECTION /opt/maven/bin/mvn -B -ntp -pl guicedee-cdi-native -am package -Pnative,cdi-config,cdi-native -Dguicedee.version=$GUICEDEE_VERSION -DskipTests
+RUN NATIVE_AUDIT=$NATIVE_AUDIT NATIVE_DESKTOP=$NATIVE_DESKTOP NATIVE_CLOUD_CONTROL_PLANE=$NATIVE_CLOUD_CONTROL_PLANE NATIVE_FULL_REFLECTION=$NATIVE_FULL_REFLECTION /opt/maven/bin/mvn -B -ntp -pl guicedee-cdi-native -am package -Pnative,cdi-config,cdi-native -Dguiced.version=$GUICEDEE_VERSION -DskipTests
 
 FROM common-os AS guicedee-cdi-native
 COPY --from=guicedee-cdi-native-build /src/guicedee-cdi-native/target/application /app/application
