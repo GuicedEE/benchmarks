@@ -4,10 +4,10 @@
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <hibernate.enhancement.version>7.4.15.Final</hibernate.enhancement.version>
+    <hibernate.enhancement.version>8.0.0.CR2</hibernate.enhancement.version>
   </properties>
   <dependencies>
-    <dependency><groupId>jakarta.persistence</groupId><artifactId>jakarta.persistence-api</artifactId><version>3.2.0</version></dependency>
+    <dependency><groupId>jakarta.persistence</groupId><artifactId>jakarta.persistence-api</artifactId><version>4.0.0-M8</version></dependency>
     <dependency><groupId>org.hibernate.orm</groupId><artifactId>hibernate-core</artifactId><version>${hibernate.enhancement.version}</version><scope>provided</scope></dependency>
   </dependencies>
   <build><plugins>
