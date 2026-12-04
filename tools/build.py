@@ -80,6 +80,7 @@ def main():
         if not re.search(r'Apache Maven 4\.', version):
             parser.error('Maven 4 is required')
     mvn = [args.maven, '-B', '-ntp', f'-Dmaven.repo.local={repository}',
+           f'-Dmaven.reactor.outputRepository={ROOT / ".mvn/target/project-local-repo"}',
            f'-Dguiced.version={args.guicedee_version}']
     if guicedee or wrapped:
         # Let Maven resolve released inputs normally. Never source them from a sibling checkout.

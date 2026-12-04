@@ -185,6 +185,10 @@ so runtime configuration annotations are visible without scanning. The jlink/nat
 variants consume these same application JARs. Explicit Vert.x timeout, transport and
 classloader values preserve the runtime defaults used before adding annotations.
 
+Docker workloads reach the fixture host through `host.docker.internal`. On a rootless
+Docker runner where the bridge gateway cannot reach the host, set
+`BENCH_DOCKER_HOST_ADDRESS` to a host address reachable from the container.
+
 The runner owns and cleans up its processes and containers. It refuses an occupied
 Firestore emulator port (18088). The fixture project `demo-devsuite` and literal `fixture`
 OAuth values are local test identifiers. Use `--skip-emulator` when building if its tools

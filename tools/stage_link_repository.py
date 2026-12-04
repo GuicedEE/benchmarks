@@ -33,8 +33,9 @@ def stage(repository, applications):
                 copy(jar.with_suffix('.pom'))
     # Parents and BOMs are not in dependency classpaths; only stage the chosen
     # repository's Guiced models, never unrelated source trees or global caches.
-    for pom in (repository/'com/guicedee').rglob('*.pom'):
-        copy(pom)
+    for namespace in ('guiced/net', 'com/guicedee'):
+        for pom in (repository/namespace).rglob('*.pom'):
+            copy(pom)
     for pom in project_repository.rglob('*.pom'):
         copy(pom)
     print('Staged resolved runtime artifacts and framework models:', destination)

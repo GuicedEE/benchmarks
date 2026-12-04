@@ -37,14 +37,12 @@ ENV GUICEDEE_DISCOVERY_MODE=scan
 CMD ["--module-path", "/app/app.jar:/app/lib", "-m", "bench.guicedee.scan/bench.guicedee.Main"]
 
 FROM base AS guicedee-cdi
-COPY guicedee-cdi/.env .env
 COPY guicedee-cdi/target/comparison-guicedee-cdi-1.0-SNAPSHOT.jar app.jar
 COPY guicedee-cdi/target/lib/ lib/
 ENV GUICEDEE_DISCOVERY_MODE=scan
 CMD ["--module-path", "/app/app.jar:/app/lib", "-m", "bench.guicedee.cdi/bench.guicedee.Main"]
 
 FROM base AS guicedee-cdi-spi
-COPY guicedee-cdi-spi/.env .env
 COPY guicedee-cdi-spi/target/comparison-guicedee-cdi-spi-1.0-SNAPSHOT.jar app.jar
 COPY guicedee-cdi-spi/target/lib/ lib/
 ENV GUICEDEE_DISCOVERY_MODE=spi
@@ -234,13 +232,11 @@ RUN mvn -B -ntp -pl guicedee-cdi-jlink,guicedee-cdi-spi-jlink -am package -Pcdi-
 
 FROM common-os AS guicedee-cdi-jlink
 COPY --from=cdi-application-build /src/guicedee-cdi-jlink/target/maven-jlink/default /opt/java/openjdk
-COPY guicedee-cdi/.env .env
 ENV GUICEDEE_DISCOVERY_MODE=scan
 ENTRYPOINT ["/opt/java/openjdk/bin/benchmark"]
 
 FROM common-os AS guicedee-cdi-spi-jlink
 COPY --from=cdi-application-build /src/guicedee-cdi-spi-jlink/target/maven-jlink/default /opt/java/openjdk
-COPY guicedee-cdi-spi/.env .env
 ENV GUICEDEE_DISCOVERY_MODE=spi
 ENTRYPOINT ["/opt/java/openjdk/bin/benchmark"]
 
@@ -257,6 +253,5 @@ COPY --from=guicedee-cdi-native-build /src/guicedee-cdi-native/target/applicatio
 COPY --from=guicedee-cdi-native-build /src/guicedee-cdi-native/target/*.so /app/
 COPY --from=guicedee-cdi-native-build /src/guicedee-cdi-native/target/native-build-info.txt /app/native-build-info.txt
 COPY --from=guicedee-cdi-native-build /src/guicedee-cdi-native/target/native-build-statistics.json /app/native-build-statistics.json
-COPY guicedee-cdi-spi/.env .env
 ENV GUICEDEE_DISCOVERY_MODE=spi
 ENTRYPOINT ["/app/application"]

@@ -256,6 +256,9 @@ class HarnessTest(unittest.TestCase):
             artifact.parent.mkdir(parents=True)
             artifact.write_bytes(b'current-reactor-output')
             artifact.with_suffix('.pom').write_text('<project/>')
+            model = Path('guiced/net/bom/2.7.0-SNAPSHOT/bom-2.7.0-SNAPSHOT.pom')
+            (repository/model).parent.mkdir(parents=True)
+            (repository/model).write_text('<project/>')
             (root/'guicedee/target').mkdir(parents=True)
             (root/'guicedee/target/classpath.txt').write_text(str(artifact))
             with patch.object(stage_link_repository, 'ROOT', root):
@@ -263,6 +266,7 @@ class HarnessTest(unittest.TestCase):
             staged = root/'docker/repository/dev/guicedee/benchmarks/common/1/common-1.jar'
             self.assertEqual(artifact.read_bytes(), staged.read_bytes())
             self.assertTrue(staged.with_suffix('.pom').exists())
+            self.assertTrue((root/'docker/repository'/model).is_file())
 
     def test_standard_quarkus_is_separate_and_provenance_cannot_be_mislabeled(self):
         variants = select_variants(runtime='native', quarkus_dependencies='standard')

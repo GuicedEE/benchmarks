@@ -159,7 +159,8 @@ def probe(variant, run, out, upstream, flags, args):
         command = [str(launcher)]
     if container:
         command = ['docker','run','--name',container,'--cpus','0.25','--memory','500m','--memory-swap','500m',
-                   '--publish',f'127.0.0.1:{app_port}:8080']
+                   '--publish',f'127.0.0.1:{app_port}:8080',
+                   '--add-host',f'host.docker.internal:{args.docker_host_address}']
         if diagnostics:
             env['GUICEDEE_DIAGNOSTICS_DIR']='/diagnostics'
             command += ['--mount',f'type=bind,source={diagnostic_dir.resolve()},target=/diagnostics',
@@ -322,6 +323,8 @@ def main():
     parser.add_argument('--firebase',action='store_true',help='Start the official Firestore emulator; required for full parity')
     parser.add_argument('--tiered',action='store_true',help='Apply TieredStopAtLevel=1 to BOTH frameworks')
     parser.add_argument('--docker',action='store_true',help='Use built Linux images with enforced 250m CPU / 500Mi RAM')
+    parser.add_argument('--docker-host-address', default=os.environ.get('BENCH_DOCKER_HOST_ADDRESS', 'host-gateway'),
+                        help='Host fixture address reachable from the containers (default: host-gateway)')
     parser.add_argument('--discovery',choices=['scan','spi','both'],default='both',help='Select separate SPI/scanner artifacts; default compares both')
     parser.add_argument('--runtime',choices=['jre','jlink','both','native'],default='jre',help='JVM, linked application, or native executables (Docker only)')
     parser.add_argument('--native',action='store_true',help='Include the separate Guiced SPI and Quarkus native projects in the selected matrix')
