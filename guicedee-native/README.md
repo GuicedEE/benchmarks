@@ -1,7 +1,7 @@
 # Guiced native benchmark
 
 This module compiles the SPI application into a Linux executable using the optional
-`guiced.net:native-image` SPI. It keeps the application's module descriptor and real
+`com.guicedee:native-image` SPI. It keeps the application's module descriptor and real
 Guice DI, lifecycle, interception and reactive framework integrations.
 
 From the repository root:

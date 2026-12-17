@@ -69,7 +69,7 @@ def conditional_protobuf(value):
 def prepare(repository=None, version=None):
     from build import framework_version
     version = version or framework_version()
-    dependencies=([repository/f'guiced/net/services/{sdk}/{version}/{sdk}-{version}.jar'
+    dependencies=([repository/f'com/guicedee/services/{sdk}/{version}/{sdk}-{version}.jar'
                    for sdk in ['firebase-admin','commercetools']] if repository else
                   [Path(p) for p in (ROOT/'guicedee/target/classpath.txt').read_text().strip().split(os.pathsep)])
     base=ROOT/'quarkus-native/src/main/resources/META-INF/native-image/dev.guicedee.benchmarks'

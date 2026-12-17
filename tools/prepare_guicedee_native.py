@@ -27,17 +27,17 @@ def prepare(trace=None, source_repository=None, version=None, cdi_config=False):
         raise ValueError('Native metadata requires a successful full Guiced capability trace')
     sdk_inputs=[]
     for sdk in ['firebase-admin','commercetools']:
-        jar=repository/f'guiced/net/services/{sdk}/{version}/{sdk}-{version}.jar'
+        jar=repository/f'com/guicedee/services/{sdk}/{version}/{sdk}-{version}.jar'
         sdk_inputs.append({'name':jar.name,'sha256':sha(jar)})
     verify_sdk_inputs(diagnostic['sdkJars'],sdk_inputs)
     staged=[]
     for coordinate in ['services/guice','native-image','openapi','swagger-ui']:
         name=coordinate.split('/')[-1]
-        directory=source_repository/f'guiced/net/{coordinate}/{version}'
+        directory=source_repository/f'com/guicedee/{coordinate}/{version}'
         jar=directory/f'{name}-{version}.jar'
         with zipfile.ZipFile(jar) as archive:
             if 'module-info.class' not in archive.namelist(): raise ValueError('Missing module descriptor: '+str(jar))
-        destination=repository/f'guiced/net/{coordinate}/{version}'
+        destination=repository/f'com/guicedee/{coordinate}/{version}'
         destination.mkdir(parents=True,exist_ok=True)
         if jar.resolve() != (destination/jar.name).resolve():
             shutil.copy2(jar,destination/jar.name)

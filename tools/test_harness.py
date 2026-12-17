@@ -149,7 +149,7 @@ class HarnessTest(unittest.TestCase):
             (root/'guicedee-native').mkdir()
             entries = []
             for name in ['firebase-admin', 'commercetools']:
-                jar = root/f'repo/guiced/net/services/{name}/test/{name}-test.jar'
+                jar = root/f'repo/com/guicedee/services/{name}/test/{name}-test.jar'
                 jar.parent.mkdir(parents=True)
                 jar.write_bytes(b'original')
                 entries.append(dict(name=jar.name, sha256=compare_builds.digest(jar)))
@@ -221,7 +221,7 @@ class HarnessTest(unittest.TestCase):
     def test_build_checks_explicit_framework_inputs_before_native_build(self):
         with tempfile.TemporaryDirectory() as temporary:
             repository = Path(temporary)
-            client = repository/'guiced/net/client/2.6.0/client-2.6.0.jar'
+            client = repository/'com/guicedee/client/2.6.0/client-2.6.0.jar'
             client.parent.mkdir(parents=True)
             with zipfile.ZipFile(client, 'w') as jar:
                 jar.writestr('module-info.class', b'descriptor')
@@ -256,7 +256,7 @@ class HarnessTest(unittest.TestCase):
             artifact.parent.mkdir(parents=True)
             artifact.write_bytes(b'current-reactor-output')
             artifact.with_suffix('.pom').write_text('<project/>')
-            model = Path('guiced/net/bom/2.7.0-SNAPSHOT/bom-2.7.0-SNAPSHOT.pom')
+            model = Path('com/guicedee/bom/2.7.0/bom-2.7.0.pom')
             (repository/model).parent.mkdir(parents=True)
             (repository/model).write_text('<project/>')
             (root/'guicedee/target').mkdir(parents=True)
@@ -286,7 +286,7 @@ class HarnessTest(unittest.TestCase):
         standard['sourcesAtImageBuild'] = [dict(shared,sha256='changed')]
         with self.assertRaises(ValueError): sdk_evidence(variants,provenances)
         standard['sourcesAtImageBuild'] = [shared]
-        standard['resolvedDependencies'] = [{'path':'guiced/net/services/firebase-admin/wrapper.jar'}]
+        standard['resolvedDependencies'] = [{'path':'com/guicedee/services/firebase-admin/wrapper.jar'}]
         with self.assertRaises(ValueError): sdk_evidence(variants,provenances)
 
     def test_sdk_shade_recipe_accepts_both_embedded_pom_versions(self):
