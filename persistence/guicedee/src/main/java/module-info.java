@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module bench.persistence.guicedee {
     requires bench.persistence.model;
     requires com.guicedee.persistence;

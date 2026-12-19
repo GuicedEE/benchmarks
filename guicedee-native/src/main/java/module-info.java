@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module bench.guicedee.nativeimage {
     requires bench.guicedee;
     requires com.guicedee.nativeimage;

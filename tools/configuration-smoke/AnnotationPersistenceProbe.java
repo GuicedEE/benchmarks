@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import com.guicedee.client.Environment;
 import com.guicedee.client.utils.Discovery;
 class AnnotationPersistenceProbe {

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package bench.guicedee.nativeconfig;
 
 import com.guicedee.nativeimage.GuiceNativeConfiguration;

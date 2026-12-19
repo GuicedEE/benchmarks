@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package configcontract.type;
 @com.guicedee.vertx.spi.VertX(useDaemonThreads = true, haGroup = "CONTRACT_HA_GROUP")
 @com.guicedee.vertx.spi.FileSystemOptions(fileCachingEnabled = false, fileCacheDir = "CONTRACT_CACHE_PATH")

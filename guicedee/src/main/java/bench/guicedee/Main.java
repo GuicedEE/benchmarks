@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package bench.guicedee;
 
 import com.guicedee.client.annotations.EnvironmentProperty;

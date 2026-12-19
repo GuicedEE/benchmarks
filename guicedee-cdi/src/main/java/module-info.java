@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module bench.guicedee.cdi {
     requires comparison.common;
     requires com.guicedee.cdi;

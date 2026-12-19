@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package configcontract;
 import com.guicedee.client.services.IGuiceDiscovery;
 import java.util.*;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import com.guicedee.client.Environment;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.*;

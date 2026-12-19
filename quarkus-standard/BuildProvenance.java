@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;

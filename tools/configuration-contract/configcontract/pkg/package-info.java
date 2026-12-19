@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 @com.guicedee.vertx.spi.VertX(useDaemonThreads = true, haGroup = "CONTRACT_HA_GROUP")
 @com.guicedee.vertx.spi.FileSystemOptions(fileCachingEnabled = false, fileCacheDir = "CONTRACT_CACHE_PATH")
 @com.guicedee.vertx.spi.AddressResolverOptions(hostsRefreshPeriod = 30000, servers = {"CONTRACT_DNS", "1.1.1.1"}, searchDomains = "contract.search-domains")
