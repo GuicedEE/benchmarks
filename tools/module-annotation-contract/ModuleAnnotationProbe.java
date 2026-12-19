@@ -258,7 +258,9 @@ public final class ModuleAnnotationProbe {
             expect(((Map<?,?>)call(ibm,"getQueueConsumerDefinitions")).containsKey("resolved-queue"),"IBM resolved consumer registry");
             expect(((Map<?,?>)call(ibm,"getQueueConnectionNames")).get("resolved-queue").equals("resolved-queue-connection"),"IBM resolved queue connection");
             String mail="com.guicedee.mailclient.implementations.MailClientPreStartup";
-            call(mail,"processConnections",scan);
+            Class<?> fixture = modulecontract.MessagingFixtures.class;
+            call(mail, "registerConnection", fixture.getPackageName(),
+                    fixture.getAnnotation(com.guicedee.mailclient.MailConnectionOptions.class), false);
             expect(((Map<?,?>)call(mail,"getConnectionsByName")).containsKey("resolved-connection"),"mail resolved connection registry");
         }
     }

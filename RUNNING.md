@@ -255,10 +255,20 @@ The build/run helpers preserve input hashes and capability failures. Neither a f
 request nor a failed capability gate can become a performance win. Percentiles are sequential
 latency measurements, not sustained throughput or an overload test.
 
-Configuration regression checks (after building the framework and benchmark dependencies):
+After building the framework and benchmark dependencies, generate the runtime
+classpaths from the DevelopmentSuite root. The discovery and annotation probes
+use the compiled module classes first and the resolved dependencies second.
+
+```powershell
+$modules = 'client,inject,vertx,web,metrics,telemetry,health,kafka,ibmmq,rabbitmq,mailclient,consul,service-discovery,service-registry,hazelcast,rest,rest-client,runtime-autoconfigure,persistence' -split ',' | ForEach-Object { "GuicedEE/$_" }
+./mvnw.cmd '-P?guicedee' -pl ($modules -join ',') '-Dmdep.outputFile=target/annotation-text-classpath.txt' org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath
+```
+
+Run the configuration checks from the benchmarks directory.
 
 ```powershell
 python tools/configuration-contract/verify.py
+python tools/module-annotation-contract/verify.py
 python tools/configuration-smoke/verify.py
 python ../GuicedEE/website/tools/vertx_configuration.py --check
 ```

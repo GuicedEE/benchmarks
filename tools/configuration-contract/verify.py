@@ -1,6 +1,7 @@
-"""Run isolated class/package discovery probes against locally built 5.2.3 jars.
+"""Run isolated class/package discovery probes against the local reactor.
 
-Build client, vertx, metrics, telemetry and benchmark dependencies first. This script
+Build client, vertx, metrics, telemetry with dependency:build-classpath
+and -Dmdep.outputFile=target/annotation-text-classpath.txt first. This script
 compiles the fixtures into target/, never loads the workspace .env, and starts no services.
 """
 from pathlib import Path
@@ -13,10 +14,11 @@ TARGET.mkdir(parents=True, exist_ok=True)
 java_home = Path(os.environ.get('JAVA_HOME', 'C:/Software/jdk/25'))
 suffix = '.exe' if os.name == 'nt' else ''
 java, javac = (java_home / 'bin' / (tool + suffix) for tool in ('java', 'javac'))
-excluded = {'client-2.8.0-SNAPSHOT.jar', 'vertx-2.8.0-SNAPSHOT.jar', 'inject-2.8.0-SNAPSHOT.jar', 'metrics-2.8.0-SNAPSHOT.jar', 'telemetry-2.8.0-SNAPSHOT.jar'}
-cp = [ROOT / f'GuicedEE/{module}/target/classes' for module in ['client', 'vertx', 'metrics', 'telemetry']]
-cp += [p for p in (ROOT / 'benchmarks/guicedee/target/lib').glob('*.jar') if p.name not in excluded]
-cp += list((Path.home() / '.m2/repository/io/vertx').glob('*/5.2.3/*-5.2.3.jar'))
+modules = ['client', 'vertx', 'metrics', 'telemetry']
+cp = [str(ROOT / 'GuicedEE' / module / 'target/classes') for module in modules]
+for module in modules:
+    cp += (ROOT / 'GuicedEE' / module / 'target/annotation-text-classpath.txt').read_text().strip().split(os.pathsep)
+cp = list(dict.fromkeys(cp))
 classes = TARGET / 'classes'
 classes.mkdir(exist_ok=True)
 args = ['-cp', os.pathsep.join(map(str, cp)), '-d', str(classes), *map(str, HERE.rglob('*.java'))]

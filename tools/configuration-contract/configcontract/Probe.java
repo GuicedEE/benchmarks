@@ -35,8 +35,7 @@ public final class Probe {
         expect(options.getEventBusOptions().getPort() == 19000, "eventbus declaration");
         expect(options.getAddressResolverOptions().getHostsRefreshPeriodUnit() == TimeUnit.MILLISECONDS, "DNS unit");
         expect(options.getAddressResolverOptions().getHostsRefreshPeriod() == 30000, "DNS period");
-        var auth = OAuth2AuthenticationProvider.class.getDeclaredMethod("discoverOAuth2Options", io.github.classgraph.ScanResult.class); auth.setAccessible(true);
-        expect(((OAuth2Options) auth.invoke(new OAuth2AuthenticationProvider(), new Object[]{null})).clientId().equals("contract-client"), "auth discovery");
+        expect(Discovery.singleAnnotation(OAuth2Options.class).orElseThrow().clientId().equals("contract-client"), "auth discovery");
         new com.guicedee.metrics.implementations.MetricsPreStartup().onStartup();
         expect(!com.guicedee.metrics.implementations.MetricsPreStartup.getOptions().jmxEnabled(), "metrics discovery");
         expect(com.guicedee.metrics.implementations.MetricsPreStartup.getOptions().registryName().equals("contract-registry"), "bare metrics registry");

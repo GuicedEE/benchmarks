@@ -42,7 +42,7 @@ final class AnnotationTextProbe {
                 });
         try { Probe.expect(interceptor.invoke(invocation).equals(1L), "metric call counted"); }
         catch (Throwable failure) { throw new AssertionError("metric interceptor", failure); }
-        var counter = dropwizard.getCounters().get("contract.counter.runtime-value;region=test;literal=value");
+        var counter = dropwizard.getCounters().get("contract.counter.runtime-value;literal=value;region=test");
         Probe.expect(counter != null && counter.getCount() == 1, "resolved metric name and tags");
 
         var match = (Match) Proxy.newProxyInstance(AnnotationTextProbe.class.getClassLoader(), new Class<?>[]{Match.class},
