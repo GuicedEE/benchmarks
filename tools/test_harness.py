@@ -256,7 +256,7 @@ class HarnessTest(unittest.TestCase):
             artifact.parent.mkdir(parents=True)
             artifact.write_bytes(b'current-reactor-output')
             artifact.with_suffix('.pom').write_text('<project/>')
-            model = Path('com/guicedee/bom/2.7.0/bom-2.7.0.pom')
+            model = Path('com/guicedee/bom/2.8.0-SNAPSHOT/bom-2.8.0-SNAPSHOT.pom')
             (repository/model).parent.mkdir(parents=True)
             (repository/model).write_text('<project/>')
             (root/'guicedee/target').mkdir(parents=True)
